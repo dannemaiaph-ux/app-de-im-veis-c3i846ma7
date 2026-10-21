@@ -67,19 +67,23 @@ export default function Index() {
       {/* Hero Section */}
       <section className="relative bg-gradient-to-b from-primary/10 via-primary/5 to-background pt-12 pb-16 px-4 sm:px-6">
         <div className="container max-w-7xl mx-auto text-center space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-semibold tracking-wide uppercase">
-            <Sparkles className="h-3.5 w-3.5" />
-            A melhor forma de comprar e vender imóveis
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-500/10 text-cyan-800 dark:text-cyan-300 border border-cyan-500/20 text-xs font-semibold tracking-wide uppercase">
+            <Sparkles className="h-3.5 w-3.5 text-cyan-600 dark:text-cyan-400" />
+            Corretora MODELO — Imóveis e Investimentos
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-foreground max-w-4xl mx-auto leading-tight">
-            Encontre o imóvel perfeito para você ou{' '}
-            <span className="text-primary">anuncie grátis</span>
+            Encontre o imóvel ideal ou invista com a{' '}
+            <span className="text-primary bg-gradient-to-r from-primary via-cyan-700 to-cyan-600 bg-clip-text text-transparent">
+              Corretora MODELO
+            </span>
           </h1>
 
           <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Navegue por casas, apartamentos, terrenos e coberturas disponíveis para compra. Converse
-            diretamente com o vendedor pelo aplicativo, sem burocracia.
+            O portal oficial{' '}
+            <strong className="text-foreground font-semibold">www.corretoramodelo.com</strong> com
+            os melhores apartamentos, casas, coberturas, salas comerciais e lotes. Negocie
+            diretamente com segurança e consultoria especializada.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">

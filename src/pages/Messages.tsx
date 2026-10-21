@@ -142,7 +142,7 @@ export default function Messages() {
                         >
                           <a
                             href={`https://wa.me/55${msg.buyer_phone.replace(/\D/g, '')}?text=${encodeURIComponent(
-                              `Olá! Vi sua mensagem sobre o anúncio na ImobFácil.`,
+                              `Olá! Vi sua mensagem sobre o anúncio na Corretora MODELO (www.corretoramodelo.com).`,
                             )}`}
                             target="_blank"
                             rel="noopener noreferrer"

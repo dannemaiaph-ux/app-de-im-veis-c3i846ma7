@@ -51,16 +51,23 @@ export const Navbar: React.FC = () => {
     <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 shadow-xs">
       <div className="container max-w-7xl mx-auto flex h-16 items-center justify-between px-4 sm:px-6">
         {/* Brand / Logo */}
-        <Link to="/" className="flex items-center gap-2 group transition-opacity hover:opacity-90">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm">
-            <Building2 className="h-5 w-5" />
+        <Link
+          to="/"
+          className="flex items-center gap-2.5 group transition-opacity hover:opacity-90"
+        >
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-slate-950 via-slate-900 to-cyan-950 p-1 border border-cyan-800/40 shadow-sm shrink-0 overflow-hidden">
+            <img
+              src="/logo-modelo.png"
+              alt="Corretora MODELO"
+              className="h-full w-full object-contain"
+            />
           </div>
           <div className="flex flex-col">
-            <span className="font-bold text-lg leading-tight tracking-tight text-foreground flex items-center gap-1">
-              Imob<span className="text-primary">Fácil</span>
+            <span className="font-extrabold text-base sm:text-lg leading-tight tracking-tight text-foreground flex items-center gap-1">
+              Corretora <span className="text-primary font-black">MODELO</span>
             </span>
-            <span className="text-[10px] text-muted-foreground uppercase font-semibold tracking-wider">
-              Compra & Venda
+            <span className="text-[10px] text-cyan-600 dark:text-cyan-400 font-bold uppercase tracking-wider">
+              Imóveis & Investimentos
             </span>
           </div>
         </Link>

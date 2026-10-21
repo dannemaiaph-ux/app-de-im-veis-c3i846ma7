@@ -56,6 +56,10 @@ export default {
           DEFAULT: 'hsl(var(--accent))',
           foreground: 'hsl(var(--accent-foreground))',
         },
+        brandCyan: {
+          DEFAULT: 'hsl(var(--cyan-accent, 188 85% 42%))',
+          foreground: 'hsl(var(--cyan-accent-foreground, 200 45% 8%))',
+        },
         popover: {
           DEFAULT: 'hsl(var(--popover))',
           foreground: 'hsl(var(--popover-foreground))',

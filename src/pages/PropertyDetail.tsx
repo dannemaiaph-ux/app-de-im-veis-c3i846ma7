@@ -344,7 +344,10 @@ export default function PropertyDetail() {
             <InterestModal property={property} />
 
             <div className="text-[11px] text-muted-foreground text-center space-y-1 pt-2">
-              <p>Segurança garantida: suas mensagens chegam diretamente na caixa do vendedor.</p>
+              <p>
+                Segurança Corretora MODELO: negociações diretas e protegidas via
+                www.corretoramodelo.com.
+              </p>
               <p>Anúncio publicado em {new Date(property.created).toLocaleDateString('pt-BR')}</p>
             </div>
           </div>

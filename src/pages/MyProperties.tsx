@@ -382,7 +382,7 @@ export default function MyProperties() {
                     </div>
 
                     <div className="flex items-center justify-between pt-1 text-xs text-muted-foreground">
-                      <span>Mensagem direta recebida pela ImobFácil</span>
+                      <span>Mensagem direta recebida pela Corretora MODELO</span>
                       {msg.buyer_phone && (
                         <Button
                           asChild
@@ -392,7 +392,7 @@ export default function MyProperties() {
                         >
                           <a
                             href={`https://wa.me/55${msg.buyer_phone.replace(/\D/g, '')}?text=${encodeURIComponent(
-                              `Olá! Vi sua mensagem de interesse no imóvel através da ImobFácil.`,
+                              `Olá! Vi sua mensagem de interesse no imóvel através da Corretora MODELO (www.corretoramodelo.com).`,
                             )}`}
                             target="_blank"
                             rel="noopener noreferrer"

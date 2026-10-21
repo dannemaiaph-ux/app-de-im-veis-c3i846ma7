@@ -59,12 +59,19 @@ export default function Login() {
     <div className="container max-w-md mx-auto px-4 py-16">
       <Card className="border shadow-md">
         <CardHeader className="space-y-1 text-center">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-primary-foreground mx-auto mb-2 shadow-xs">
-            <Building2 className="h-6 w-6" />
+          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-slate-950 via-slate-900 to-cyan-950 p-2 border border-cyan-800/40 shadow-md mx-auto mb-2">
+            <img
+              src="/logo-modelo.png"
+              alt="Corretora MODELO"
+              className="h-full w-full object-contain"
+            />
           </div>
-          <CardTitle className="text-2xl font-bold tracking-tight">Entrar na ImobFácil</CardTitle>
+          <CardTitle className="text-2xl font-bold tracking-tight">
+            Entrar na Corretora MODELO
+          </CardTitle>
           <CardDescription>
-            Acesse sua conta para anunciar imóveis ou conversar com anunciantes.
+            Acesse sua conta na plataforma oficial www.corretoramodelo.com para gerenciar anúncios e
+            mensagens.
           </CardDescription>
         </CardHeader>
 
