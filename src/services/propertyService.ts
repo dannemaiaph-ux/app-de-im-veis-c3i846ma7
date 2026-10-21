@@ -6,12 +6,15 @@ import churrasqueiraImg from '@/assets/churrasqueira-60818.png'
 import varandaPiscinaImg from '@/assets/vista-da-sacda-6c4b7.png'
 import salaoFestasImg from '@/assets/espaco-gourmet-6850e.png'
 import piscinaQuadraImg from '@/assets/piscina-adulto-infantil-8cdfa.png'
-import japimFachadaImg from '@/assets/casajapim2-c9c6b.jpeg'
+import japimFachadaImg from '@/assets/japim21-c5c70.jpeg'
+import japimFachadaAntigaImg from '@/assets/casajapim2-c9c6b.jpeg'
 import japimEntradaImg from '@/assets/japim6-04f0e.jpeg'
+import japimSalaImg from '@/assets/casajapim3-4ccf7.jpeg'
 import japimBancadaImg from '@/assets/japim4-e7144.jpeg'
-import japimAreaExternaImg from '@/assets/casajapim1-eb617.jpeg'
 import japimQuartoImg from '@/assets/japim15-dd9b7.jpeg'
+import japimQuartoExtraImg from '@/assets/japim11-6d3b0.jpeg'
 import japimServicoImg from '@/assets/japim9-c8f77.jpeg'
+import japimAreaExternaImg from '@/assets/casajapim1-eb617.jpeg'
 
 // Mapa de imagens reais estáticas salvas no projeto
 const LOCAL_IMAGES_MAP: Record<string, string> = {
@@ -28,17 +31,24 @@ const LOCAL_IMAGES_MAP: Record<string, string> = {
   'espaco-gourmet-6850e.png': salaoFestasImg,
   'piscina-adulto-infantil-8cdfa.png': piscinaQuadraImg,
   'japim-fachada': japimFachadaImg,
+  'japim-fachada-antiga': japimFachadaAntigaImg,
   'japim-entrada': japimEntradaImg,
+  'japim-sala': japimSalaImg,
   'japim-bancada': japimBancadaImg,
-  'japim-area-externa': japimAreaExternaImg,
   'japim-quarto': japimQuartoImg,
+  'japim-quarto-2': japimQuartoExtraImg,
+  'japim-quarto-extra': japimQuartoExtraImg,
   'japim-servico': japimServicoImg,
-  'casajapim2-c9c6b.jpeg': japimFachadaImg,
+  'japim-area-externa': japimAreaExternaImg,
+  'casajapim2-c9c6b.jpeg': japimFachadaAntigaImg,
+  'japim21-c5c70.jpeg': japimFachadaImg,
   'japim6-04f0e.jpeg': japimEntradaImg,
+  'casajapim3-4ccf7.jpeg': japimSalaImg,
   'japim4-e7144.jpeg': japimBancadaImg,
-  'casajapim1-eb617.jpeg': japimAreaExternaImg,
   'japim15-dd9b7.jpeg': japimQuartoImg,
+  'japim11-6d3b0.jpeg': japimQuartoExtraImg,
   'japim9-c8f77.jpeg': japimServicoImg,
+  'casajapim1-eb617.jpeg': japimAreaExternaImg,
 }
 
 function resolveImageItem(property: Property, imageKey: string): string {
@@ -72,8 +82,11 @@ export const propertyService = {
     const reservedKeyQueries: Record<string, string> = {
       'japim-fachada': 'brazilian-house-facade',
       'japim-entrada': 'glass-door-entrance',
+      'japim-sala': 'hallway-interior-house',
       'japim-bancada': 'marble-countertop-kitchen',
       'japim-quarto': 'bedroom-interior-house',
+      'japim-quarto-2': 'empty-bedroom-house',
+      'japim-quarto-extra': 'empty-bedroom-house',
       'japim-servico': 'laundry-room-sink',
       'japim-integrado': 'open-living-room',
       'japim-area-externa': 'patio-terrace-house',
@@ -100,8 +113,11 @@ export const propertyService = {
     const reservedKeyQueries: Record<string, string> = {
       'japim-fachada': 'brazilian-house-facade',
       'japim-entrada': 'glass-door-entrance',
+      'japim-sala': 'hallway-interior-house',
       'japim-bancada': 'marble-countertop-kitchen',
       'japim-quarto': 'bedroom-interior-house',
+      'japim-quarto-2': 'empty-bedroom-house',
+      'japim-quarto-extra': 'empty-bedroom-house',
       'japim-servico': 'laundry-room-sink',
       'japim-integrado': 'open-living-room',
       'japim-area-externa': 'patio-terrace-house',
