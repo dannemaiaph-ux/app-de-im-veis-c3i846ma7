@@ -22,6 +22,7 @@ import {
   ChevronDown,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import douglasPhoto from '@/assets/corretor-douglas-e9558.jpeg'
 import herminioPhoto from '@/assets/herminio-cc331.jpeg'
 import monalisaPhoto from '@/assets/monalisa-61c25.jpeg'
 import ocivaldoPhoto from '@/assets/lima-6bcc7.jpeg'
@@ -59,7 +60,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     creci: 'CRECI 10891',
     role: 'Corretor Parceiro',
     experience: 'Especialista em empreendimentos residenciais',
-    photo: 'https://img.usecurling.com/ppl/medium?gender=male&seed=10891',
+    photo: douglasPhoto,
     whatsapp: '5591988068000',
   },
   {
@@ -419,7 +420,9 @@ export const About: React.FC = () => {
                   src={member.photo}
                   alt={member.name}
                   className={`w-24 h-24 rounded-full object-cover ring-4 ring-muted shadow-sm ${
-                    member.name === 'Herminio Pontes' ? 'object-top' : 'object-center'
+                    member.name === 'Herminio Pontes' || member.name === 'Douglas Santos'
+                      ? 'object-top'
+                      : 'object-center'
                   }`}
                 />
                 {member.isLeader && (
