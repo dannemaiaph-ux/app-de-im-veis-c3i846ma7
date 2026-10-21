@@ -6,6 +6,7 @@ import { TooltipProvider } from '@/components/ui/tooltip'
 import { AuthProvider } from '@/context/AuthContext'
 import Layout from './components/Layout'
 import Index from './pages/Index'
+import About from './pages/About'
 import PropertyDetail from './pages/PropertyDetail'
 import PropertyForm from './pages/PropertyForm'
 import MyProperties from './pages/MyProperties'
@@ -23,6 +24,7 @@ const App = () => (
         <Routes>
           <Route element={<Layout />}>
             <Route path="/" element={<Index />} />
+            <Route path="/sobre" element={<About />} />
             <Route path="/imovel/:id" element={<PropertyDetail />} />
             <Route path="/imovel/:id/editar" element={<PropertyForm />} />
             <Route path="/anunciar" element={<PropertyForm />} />

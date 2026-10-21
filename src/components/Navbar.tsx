@@ -86,6 +86,18 @@ export const Navbar: React.FC = () => {
             Explorar Imóveis
           </Link>
 
+          <Link
+            to="/sobre"
+            className={`px-3 py-2 rounded-md text-sm font-medium transition-colors flex items-center gap-1.5 ${
+              isActive('/sobre')
+                ? 'bg-primary/10 text-primary font-semibold'
+                : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
+            }`}
+          >
+            <Building2 className="h-4 w-4" />
+            Sobre a Corretora
+          </Link>
+
           {isAuthenticated && (
             <>
               <Link
@@ -116,6 +128,16 @@ export const Navbar: React.FC = () => {
 
         {/* Desktop Actions */}
         <div className="hidden md:flex items-center gap-3">
+          <a
+            href="https://wa.me/5591988068000?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Corretora%20MODELO%20e%20gostaria%20de%20atendimento."
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800 transition-colors"
+          >
+            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+            (91) 98806-8000
+          </a>
+
           <Button asChild variant="default" size="sm" className="gap-1.5 shadow-sm font-medium">
             <Link to="/anunciar">
               <PlusCircle className="h-4 w-4" />
@@ -206,6 +228,14 @@ export const Navbar: React.FC = () => {
               <Search className="h-4 w-4" />
               Explorar Imóveis
             </Link>
+            <Link
+              to="/sobre"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center gap-2 px-3 py-2 rounded-md text-sm font-medium hover:bg-muted"
+            >
+              <Building2 className="h-4 w-4" />
+              Sobre a Corretora
+            </Link>
             {isAuthenticated ? (
               <>
                 <Link
@@ -229,6 +259,15 @@ export const Navbar: React.FC = () => {
           </nav>
 
           <div className="pt-2 border-t flex flex-col gap-2">
+            <a
+              href="https://wa.me/5591988068000"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-2 py-2 px-3 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-sm transition-colors"
+            >
+              Falar no WhatsApp: (91) 98806-8000
+            </a>
+
             <Button
               asChild
               className="w-full justify-center gap-2"

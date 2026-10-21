@@ -1,15 +1,58 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { ShieldCheck, MessageCircle, Globe, Mail } from 'lucide-react'
+import {
+  Phone,
+  MessageCircle,
+  MapPin,
+  Clock,
+  ShieldCheck,
+  Globe,
+  Instagram,
+  Facebook,
+  Award,
+  ExternalLink,
+} from 'lucide-react'
 
 export const Footer: React.FC = () => {
+  const currentYear = new Date().getFullYear()
+
   return (
-    <footer className="border-t bg-muted/30 mt-auto">
+    <footer className="border-t bg-slate-950 text-slate-100 mt-auto">
+      {/* Top Banner / WhatsApp Highlight Bar */}
+      <div className="bg-gradient-to-r from-cyan-950 via-slate-900 to-emerald-950 border-b border-cyan-900/30">
+        <div className="container max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-3 text-center sm:text-left">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 shrink-0">
+              <MessageCircle className="h-5 w-5" />
+            </div>
+            <div>
+              <p className="text-sm font-semibold text-white">
+                Fale agora com nosso time pelo WhatsApp
+              </p>
+              <p className="text-xs text-slate-400">
+                Atendimento rápido para compra, venda e financiamento Caixa
+              </p>
+            </div>
+          </div>
+          <a
+            href="https://wa.me/5591988068000?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Corretora%20MODELO%20e%20gostaria%20de%20tirar%20d%C3%BAvidas."
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-md transition-all hover:scale-[1.02] active:scale-[0.98] shrink-0"
+          >
+            <MessageCircle className="h-4 w-4" />
+            (91) 98806-8000
+          </a>
+        </div>
+      </div>
+
+      {/* Main Footer Content */}
       <div className="container max-w-7xl mx-auto px-4 sm:px-6 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          <div className="space-y-3 md:col-span-2">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {/* Coluna 1: Empresa & Institucional */}
+          <div className="space-y-4">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-slate-950 via-slate-900 to-cyan-950 p-1 border border-cyan-800/40 shadow-xs shrink-0 overflow-hidden">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900 p-1 border border-cyan-800/40 shadow-xs shrink-0 overflow-hidden">
                 <img
                   src="/logo-modelo.png"
                   alt="Corretora MODELO"
@@ -17,111 +60,229 @@ export const Footer: React.FC = () => {
                 />
               </div>
               <div className="flex flex-col">
-                <span className="font-extrabold text-base sm:text-lg tracking-tight text-foreground">
-                  Corretora <span className="text-primary font-black">MODELO</span>
+                <span className="font-extrabold text-base tracking-tight text-white">
+                  Corretora <span className="text-cyan-400 font-black">MODELO</span>
                 </span>
-                <span className="text-[10px] text-cyan-600 dark:text-cyan-400 font-bold uppercase tracking-wider">
+                <span className="text-[10px] text-cyan-300 font-bold uppercase tracking-wider">
                   Imóveis & Investimentos
                 </span>
               </div>
             </div>
-            <p className="text-sm text-muted-foreground max-w-md">
-              A plataforma oficial da Corretora MODELO para você comprar, vender e investir nos
-              melhores imóveis com assessoria de confiança, rapidez e transparência total.
+
+            <p className="text-xs text-slate-400 leading-relaxed">
+              Mais de 20 anos transformando sonhos em endereços no Pará. Consultoria imobiliária com
+              ética, transparência e resultados.
             </p>
-            <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground pt-2">
-              <a
-                href="https://www.corretoramodelo.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-primary hover:text-cyan-600 font-medium transition-colors"
-              >
-                <Globe className="h-3.5 w-3.5 text-cyan-600" /> www.corretoramodelo.com
-              </a>
-              <span className="flex items-center gap-1">
-                <ShieldCheck className="h-4 w-4 text-emerald-600" /> Imóveis e investidores
-                verificados
+
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-cyan-950/70 border border-cyan-800/50 text-cyan-300 text-xs font-semibold">
+              <Award className="h-4 w-4 text-cyan-400" />
+              CRECI 3167 • Caixa Econômica Federal
+            </div>
+
+            <div className="space-y-1 pt-1">
+              <span className="text-xs font-semibold text-slate-300 block">
+                Siga-nos nas redes sociais
               </span>
-              <span className="flex items-center gap-1">
-                <MessageCircle className="h-4 w-4 text-cyan-600" /> Contato direto pelo app
-              </span>
+              <div className="flex items-center gap-2 pt-1">
+                <a
+                  href="https://instagram.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="h-8 w-8 rounded-lg bg-slate-900 hover:bg-cyan-950 border border-slate-800 hover:border-cyan-700 flex items-center justify-center text-slate-400 hover:text-cyan-300 transition-colors"
+                  aria-label="Instagram da Corretora MODELO"
+                >
+                  <Instagram className="h-4 w-4" />
+                </a>
+                <a
+                  href="https://facebook.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="h-8 w-8 rounded-lg bg-slate-900 hover:bg-cyan-950 border border-slate-800 hover:border-cyan-700 flex items-center justify-center text-slate-400 hover:text-cyan-300 transition-colors"
+                  aria-label="Facebook da Corretora MODELO"
+                >
+                  <Facebook className="h-4 w-4" />
+                </a>
+                <a
+                  href="https://www.corretoramodelo.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="h-8 w-8 rounded-lg bg-slate-900 hover:bg-cyan-950 border border-slate-800 hover:border-cyan-700 flex items-center justify-center text-slate-400 hover:text-cyan-300 transition-colors"
+                  aria-label="Website da Corretora MODELO"
+                >
+                  <Globe className="h-4 w-4" />
+                </a>
+              </div>
+              <p className="text-[11px] text-slate-500">
+                Acompanhe nossas novidades e oportunidades exclusivas
+              </p>
             </div>
           </div>
 
-          <div>
-            <h4 className="text-sm font-semibold mb-3">Navegação</h4>
-            <ul className="space-y-2 text-sm text-muted-foreground">
+          {/* Coluna 2: Navegação Institucional */}
+          <div className="space-y-3">
+            <h4 className="text-sm font-bold text-white uppercase tracking-wider text-cyan-400">
+              Navegação
+            </h4>
+            <ul className="space-y-2 text-xs text-slate-300">
               <li>
-                <Link to="/" className="hover:text-primary transition-colors">
+                <Link
+                  to="/sobre"
+                  className="hover:text-cyan-300 transition-colors flex items-center gap-1.5 font-medium text-white"
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
+                  Sobre a Corretora
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/"
+                  className="hover:text-cyan-300 transition-colors flex items-center gap-1.5"
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-slate-600" />
                   Buscar Imóveis
                 </Link>
               </li>
               <li>
-                <Link to="/anunciar" className="hover:text-primary transition-colors">
+                <Link
+                  to="/anunciar"
+                  className="hover:text-cyan-300 transition-colors flex items-center gap-1.5"
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-slate-600" />
                   Anunciar meu Imóvel
                 </Link>
               </li>
               <li>
-                <Link to="/meus-anuncios" className="hover:text-primary transition-colors">
-                  Painel do Vendedor
+                <Link
+                  to="/sobre#equipe"
+                  className="hover:text-cyan-300 transition-colors flex items-center gap-1.5"
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-slate-600" />
+                  Nossa Equipe de Corretores
                 </Link>
               </li>
               <li>
-                <Link to="/mensagens" className="hover:text-primary transition-colors">
-                  Mensagens de Interesse
+                <Link
+                  to="/sobre#processo"
+                  className="hover:text-cyan-300 transition-colors flex items-center gap-1.5"
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-slate-600" />
+                  Como Trabalhamos
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/sobre#faq"
+                  className="hover:text-cyan-300 transition-colors flex items-center gap-1.5"
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-slate-600" />
+                  Perguntas Frequentes (FAQ)
                 </Link>
               </li>
             </ul>
           </div>
 
-          <div>
-            <h4 className="text-sm font-semibold mb-3">Tipos de Imóveis</h4>
-            <ul className="space-y-2 text-sm text-muted-foreground">
+          {/* Coluna 3: Contato */}
+          <div className="space-y-3">
+            <h4 className="text-sm font-bold text-white uppercase tracking-wider text-cyan-400">
+              Contato
+            </h4>
+            <ul className="space-y-2.5 text-xs text-slate-300">
               <li>
-                <Link to="/?type=apartamento" className="hover:text-primary transition-colors">
-                  Apartamentos
-                </Link>
+                <a
+                  href="https://wa.me/5591988068000"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 hover:text-emerald-400 transition-colors"
+                >
+                  <MessageCircle className="h-4 w-4 text-emerald-400 shrink-0" />
+                  <span>(91) 98806-8000 (WhatsApp)</span>
+                </a>
               </li>
               <li>
-                <Link to="/?type=casa" className="hover:text-primary transition-colors">
-                  Casas e Sobrados
-                </Link>
+                <a
+                  href="tel:9130868000"
+                  className="flex items-center gap-2 hover:text-cyan-300 transition-colors"
+                >
+                  <Phone className="h-4 w-4 text-cyan-400 shrink-0" />
+                  <span>(91) 3086-8000 (Fixo)</span>
+                </a>
+              </li>
+              <li className="flex items-start gap-2">
+                <MapPin className="h-4 w-4 text-cyan-400 shrink-0 mt-0.5" />
+                <span>Travessa Primeiro de Maio, 1975 — Centro, Castanhal/PA, CEP 68743-040</span>
+              </li>
+              <li className="flex items-center gap-2 text-slate-400">
+                <ShieldCheck className="h-4 w-4 text-cyan-400 shrink-0" />
+                <span>Atuação em Belém, Castanhal e região</span>
               </li>
               <li>
-                <Link to="/?type=cobertura" className="hover:text-primary transition-colors">
-                  Coberturas
-                </Link>
-              </li>
-              <li>
-                <Link to="/?type=comercial" className="hover:text-primary transition-colors">
-                  Salas Comerciais
-                </Link>
-              </li>
-              <li>
-                <Link to="/?type=terreno" className="hover:text-primary transition-colors">
-                  Lotes e Terrenos
-                </Link>
+                <a
+                  href="https://maps.google.com/?q=Travessa+Primeiro+de+Maio+1975+Castanhal+PA"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-cyan-400 hover:text-cyan-300 text-[11px] underline"
+                >
+                  Abrir no Google Maps <ExternalLink className="h-3 w-3" />
+                </a>
               </li>
             </ul>
+          </div>
+
+          {/* Coluna 4: Horários e Correspondente Caixa */}
+          <div className="space-y-3">
+            <h4 className="text-sm font-bold text-white uppercase tracking-wider text-cyan-400">
+              Horários de Atendimento
+            </h4>
+            <ul className="space-y-2 text-xs text-slate-300">
+              <li className="flex items-start gap-2">
+                <Clock className="h-4 w-4 text-cyan-400 shrink-0 mt-0.5" />
+                <div>
+                  <span className="font-semibold block text-white">Segunda a Sexta</span>
+                  <span className="text-slate-400">8:00 às 18:00</span>
+                </div>
+              </li>
+              <li className="flex items-start gap-2">
+                <Clock className="h-4 w-4 text-cyan-400 shrink-0 mt-0.5" />
+                <div>
+                  <span className="font-semibold block text-white">Sábados</span>
+                  <span className="text-slate-400">8:00 às 12:00</span>
+                </div>
+              </li>
+            </ul>
+
+            <div className="pt-2">
+              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
+                <p className="text-[11px] font-bold text-cyan-400 uppercase">
+                  Correspondente Bancário
+                </p>
+                <p className="text-xs text-slate-300 font-semibold">Ocivaldo Lima — CRECI 3167</p>
+                <p className="text-[11px] text-slate-400">Correspondente Caixa Econômica Federal</p>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div className="mt-8 pt-8 border-t flex flex-col sm:flex-row items-center justify-between text-xs text-muted-foreground gap-4">
+        {/* Bottom Bar */}
+        <div className="mt-10 pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
           <p>
-            © {new Date().getFullYear()} Corretora MODELO (
+            © {currentYear} Corretora MODELO (
             <a
               href="https://www.corretoramodelo.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-primary hover:underline font-medium"
+              className="text-cyan-400 hover:underline font-medium"
             >
               www.corretoramodelo.com
             </a>
             ) — Todos os direitos reservados.
           </p>
-          <p className="flex items-center gap-1 text-muted-foreground">
-            Sua referência em negócios imobiliários e investimentos com segurança.
-          </p>
+          <div className="flex items-center gap-4 text-[11px] text-slate-400">
+            <span>Política de Privacidade</span>
+            <span>•</span>
+            <span>Termos de Uso</span>
+            <span>•</span>
+            <span>LGPD Protegido</span>
+          </div>
         </div>
       </div>
     </footer>
