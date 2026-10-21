@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-21T13:38:56.426Z",
+  "generatedAt": "2026-10-21T14:02:43.216Z",
   "collections": [
     {
       "name": "users",
@@ -161,6 +161,19 @@
           "required": false,
           "system": false,
           "autodateTriggers": ["onCreate", "onUpdate"]
+        },
+        {
+          "name": "purpose",
+          "type": "select",
+          "required": false,
+          "system": false,
+          "selectValues": ["venda", "aluguel"]
+        },
+        {
+          "name": "is_caixa_partner",
+          "type": "bool",
+          "required": false,
+          "system": false
         }
       ],
       "indexes": [
@@ -169,7 +182,9 @@
         "CREATE INDEX idx_prop_price ON properties (price)",
         "CREATE INDEX idx_prop_city ON properties (city)",
         "CREATE INDEX idx_prop_status ON properties (status)",
-        "CREATE INDEX idx_prop_created ON properties (created DESC)"
+        "CREATE INDEX idx_prop_created ON properties (created DESC)",
+        "CREATE INDEX `idx_prop_purpose` ON `properties` (purpose)",
+        "CREATE INDEX `idx_prop_caixa` ON `properties` (is_caixa_partner)"
       ]
     },
     {
@@ -179,7 +194,7 @@
         "list": "@request.auth.id != '' && (sender = @request.auth.id || seller = @request.auth.id)",
         "view": "@request.auth.id != '' && (sender = @request.auth.id || seller = @request.auth.id)",
         "create": "@request.auth.id != '' && sender = @request.auth.id",
-        "update": null,
+        "update": "@request.auth.id != '' && (sender = @request.auth.id || seller = @request.auth.id)",
         "delete": "@request.auth.id != '' && (sender = @request.auth.id || seller = @request.auth.id)"
       },
       "fields": [
@@ -235,13 +250,20 @@
           "required": false,
           "system": false,
           "autodateTriggers": ["onCreate", "onUpdate"]
+        },
+        {
+          "name": "is_read",
+          "type": "bool",
+          "required": false,
+          "system": false
         }
       ],
       "indexes": [
         "CREATE INDEX idx_msg_property ON messages (property)",
         "CREATE INDEX idx_msg_sender ON messages (sender)",
         "CREATE INDEX idx_msg_seller ON messages (seller)",
-        "CREATE INDEX idx_msg_created ON messages (created ASC)"
+        "CREATE INDEX idx_msg_created ON messages (created ASC)",
+        "CREATE INDEX `idx_msg_is_read` ON `messages` (is_read)"
       ]
     }
   ]

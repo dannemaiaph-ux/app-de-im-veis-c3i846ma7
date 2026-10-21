@@ -5,6 +5,7 @@ import { Toaster as Sonner } from '@/components/ui/sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { AuthProvider } from '@/context/AuthContext'
 import Layout from './components/Layout'
+import { ProtectedRoute } from './components/ProtectedRoute'
 import Index from './pages/Index'
 import About from './pages/About'
 import PropertyDetail from './pages/PropertyDetail'
@@ -26,10 +27,38 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/sobre" element={<About />} />
             <Route path="/imovel/:id" element={<PropertyDetail />} />
-            <Route path="/imovel/:id/editar" element={<PropertyForm />} />
-            <Route path="/anunciar" element={<PropertyForm />} />
-            <Route path="/meus-anuncios" element={<MyProperties />} />
-            <Route path="/mensagens" element={<Messages />} />
+            <Route
+              path="/imovel/:id/editar"
+              element={
+                <ProtectedRoute>
+                  <PropertyForm />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/anunciar"
+              element={
+                <ProtectedRoute>
+                  <PropertyForm />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/meus-anuncios"
+              element={
+                <ProtectedRoute>
+                  <MyProperties />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/mensagens"
+              element={
+                <ProtectedRoute>
+                  <Messages />
+                </ProtectedRoute>
+              }
+            />
             <Route path="/login" element={<Login />} />
             <Route path="/cadastro" element={<Register />} />
           </Route>

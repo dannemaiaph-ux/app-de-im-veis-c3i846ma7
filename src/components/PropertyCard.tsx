@@ -31,11 +31,12 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property }) => {
           <Badge className="bg-background/90 text-foreground backdrop-blur-xs font-semibold shadow-xs">
             {getTypeLabel(property.type)}
           </Badge>
-          {property.description?.includes('Correspondente Caixa') && (
-            <Badge className="bg-amber-500/90 hover:bg-amber-500 text-white font-medium border-amber-600/30 shadow-xs text-[10px] px-1.5 py-0.5">
+          {(property.is_caixa_partner ||
+            property.description?.includes('Correspondente Caixa')) && (
+            <Badge className="bg-amber-500 hover:bg-amber-600 text-white border-transparent text-[11px] font-semibold">
               Financiamento Caixa
             </Badge>
-          )}
+          )}{' '}
           {property.status !== 'disponivel' && (
             <Badge className={`${statusBadge.color} border shadow-xs`}>{statusBadge.label}</Badge>
           )}

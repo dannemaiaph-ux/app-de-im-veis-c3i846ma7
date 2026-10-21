@@ -273,7 +273,8 @@ export default function PropertyDetail() {
 
           {/* Description */}
           {/* Caixa Correspondent Banner if applicable */}
-          {property.description?.includes('Correspondente Caixa') && (
+          {(property.is_caixa_partner ||
+            property.description?.includes('Correspondente Caixa')) && (
             <div className="rounded-2xl border border-amber-500/30 bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-transparent p-5 shadow-xs space-y-2">
               <div className="flex items-center gap-2">
                 <Badge className="bg-amber-500 text-white hover:bg-amber-600 font-bold text-xs uppercase tracking-wide">

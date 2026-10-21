@@ -13,7 +13,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card'
-import { Building2, AlertCircle, LogIn, ArrowRight } from 'lucide-react'
+import { AlertCircle, LogIn, ArrowRight } from 'lucide-react'
 
 export default function Login() {
   const [searchParams] = useSearchParams()
@@ -46,13 +46,8 @@ export default function Login() {
     }
   }
 
-  const handleFillDemoAdmin = () => {
+  const handleFillCorretora = () => {
     setEmail('dannemaiaph@gmail.com')
-    setPassword('Skip@Pass')
-  }
-
-  const handleFillDemoBuyer = () => {
-    setEmail('carlos.imoveis@exemplo.com')
     setPassword('Skip@Pass')
   }
 
@@ -119,34 +114,15 @@ export default function Login() {
             </Button>
           </form>
 
-          {/* Demo account quick login box */}
-          <div className="pt-2 border-t text-xs text-muted-foreground space-y-2">
-            <span className="font-semibold block text-foreground">
-              Contas de teste para demonstração:
-            </span>
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={handleFillDemoAdmin}
-                className="p-2 rounded border bg-muted/40 hover:bg-muted text-left transition-colors"
-              >
-                <span className="font-medium block text-foreground">Danne Maia</span>
-                <span className="text-[10px] text-muted-foreground">dannemaiaph@gmail.com</span>
-              </button>
-              <button
-                type="button"
-                onClick={handleFillDemoBuyer}
-                className="p-2 rounded border bg-muted/40 hover:bg-muted text-left transition-colors"
-              >
-                <span className="font-medium block text-foreground">Carlos Silva</span>
-                <span className="text-[10px] text-muted-foreground">
-                  carlos.imoveis@exemplo.com
-                </span>
-              </button>
-            </div>
-            <p className="text-[11px] text-center text-muted-foreground pt-1">
-              Senha padrão: <code className="bg-muted px-1 py-0.5 rounded">Skip@Pass</code>
-            </p>
+          {/* Acesso rápido discreto da conta da corretora vinculada aos anúncios reais */}
+          <div className="pt-3 border-t text-xs text-muted-foreground text-center">
+            <button
+              type="button"
+              onClick={handleFillCorretora}
+              className="text-muted-foreground hover:text-foreground text-[11px] underline underline-offset-2 transition-colors"
+            >
+              Preencher credenciais da Corretora MODELO (demonstração)
+            </button>
           </div>
         </CardContent>
 

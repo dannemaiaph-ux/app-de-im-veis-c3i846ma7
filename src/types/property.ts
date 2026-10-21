@@ -16,11 +16,15 @@ export interface User {
   updated?: string
 }
 
+export type PropertyPurpose = 'venda' | 'aluguel'
+
 export interface Property {
   id: string
   title: string
   description: string
   type: PropertyType
+  purpose?: PropertyPurpose
+  is_caixa_partner?: boolean
   price: number
   city: string
   state: string
@@ -48,6 +52,7 @@ export interface Message {
   content: string
   buyer_phone?: string
   buyer_name?: string
+  is_read?: boolean
   created: string
   updated: string
   expand?: {

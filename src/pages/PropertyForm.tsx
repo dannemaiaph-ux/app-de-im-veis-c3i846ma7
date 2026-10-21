@@ -40,9 +40,11 @@ export default function PropertyForm() {
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
   const [type, setType] = useState<PropertyType>('apartamento')
+  const [purpose, setPurpose] = useState<'venda' | 'aluguel'>('venda')
+  const [isCaixaPartner, setIsCaixaPartner] = useState(false)
   const [price, setPrice] = useState<string>('')
-  const [city, setCity] = useState('')
-  const [state, setState] = useState('SP')
+  const [city, setCity] = useState('Castanhal')
+  const [state, setState] = useState('PA')
   const [neighborhood, setNeighborhood] = useState('')
   const [address, setAddress] = useState('')
   const [bedrooms, setBedrooms] = useState<string>('')
@@ -79,6 +81,8 @@ export default function PropertyForm() {
         setTitle(prop.title)
         setDescription(prop.description)
         setType(prop.type)
+        setPurpose(prop.purpose || 'venda')
+        setIsCaixaPartner(Boolean(prop.is_caixa_partner))
         setPrice(String(prop.price))
         setCity(prop.city)
         setState(prop.state)
@@ -143,6 +147,8 @@ export default function PropertyForm() {
       formData.append('title', title.trim())
       formData.append('description', description.trim())
       formData.append('type', type)
+      formData.append('purpose', purpose)
+      formData.append('is_caixa_partner', String(isCaixaPartner))
       formData.append('price', String(Number(price)))
       formData.append('city', city.trim())
       formData.append('state', state.trim().toUpperCase())
@@ -241,7 +247,7 @@ export default function PropertyForm() {
                 />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
                 <div className="space-y-1.5">
                   <Label htmlFor="type">Tipo de Imóvel *</Label>
                   <Select value={type} onValueChange={(val) => setType(val as PropertyType)}>
@@ -259,7 +265,23 @@ export default function PropertyForm() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="price">Preço de Venda (R$) *</Label>
+                  <Label htmlFor="purpose">Finalidade</Label>
+                  <Select
+                    value={purpose}
+                    onValueChange={(val) => setPurpose(val as 'venda' | 'aluguel')}
+                  >
+                    <SelectTrigger id="purpose">
+                      <SelectValue placeholder="Finalidade" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="venda">Venda</SelectItem>
+                      <SelectItem value="aluguel">Aluguel</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div className="space-y-1.5">
+                  <Label htmlFor="price">Valor (R$) *</Label>
                   <Input
                     id="price"
                     type="number"
@@ -287,6 +309,23 @@ export default function PropertyForm() {
                     </SelectContent>
                   </Select>
                 </div>
+              </div>
+
+              {/* Flag Convênio / Financiamento Caixa */}
+              <div className="flex items-center gap-2 p-3 rounded-lg border bg-amber-500/5 border-amber-500/20">
+                <input
+                  type="checkbox"
+                  id="isCaixaPartner"
+                  checked={isCaixaPartner}
+                  onChange={(e) => setIsCaixaPartner(e.target.checked)}
+                  className="h-4 w-4 rounded border-amber-400 text-primary focus:ring-primary cursor-pointer"
+                />
+                <label
+                  htmlFor="isCaixaPartner"
+                  className="text-xs sm:text-sm font-medium cursor-pointer text-foreground"
+                >
+                  Imóvel financiado pela Caixa Econômica Federal (Correspondente Caixa Aqui)
+                </label>
               </div>
 
               <div className="space-y-1.5">

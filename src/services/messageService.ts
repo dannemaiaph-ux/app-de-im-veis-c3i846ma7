@@ -72,6 +72,13 @@ export const messageService = {
   },
 
   /**
+   * Mark a message as read
+   */
+  async markAsRead(id: string): Promise<Message> {
+    return await pb.collection('messages').update<Message>(id, { is_read: true })
+  },
+
+  /**
    * Delete a message
    */
   async delete(id: string): Promise<boolean> {

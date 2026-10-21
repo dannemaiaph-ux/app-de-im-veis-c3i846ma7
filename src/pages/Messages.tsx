@@ -93,13 +93,25 @@ export default function Messages() {
           ) : (
             <div className="grid grid-cols-1 gap-4">
               {receivedMessages.map((msg) => (
-                <Card key={msg.id} className="border shadow-xs">
+                <Card
+                  key={msg.id}
+                  className={`border shadow-xs transition-colors ${
+                    !msg.is_read ? 'border-primary/50 bg-primary/[0.02]' : ''
+                  }`}
+                >
                   <CardContent className="p-5 space-y-3">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b pb-3">
                       <div>
-                        <span className="font-bold text-sm block">
-                          {msg.buyer_name || 'Comprador'}
-                        </span>
+                        <div className="flex items-center gap-2">
+                          <span className="font-bold text-sm block">
+                            {msg.buyer_name || 'Comprador'}
+                          </span>
+                          {!msg.is_read && (
+                            <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-primary text-primary-foreground">
+                              Nova
+                            </span>
+                          )}
+                        </div>
                         {msg.buyer_phone && (
                           <span className="text-xs text-primary flex items-center gap-1 font-medium">
                             <Phone className="h-3 w-3" /> {msg.buyer_phone}
@@ -132,8 +144,30 @@ export default function Messages() {
                       {msg.content}
                     </div>
 
-                    {msg.buyer_phone && (
-                      <div className="pt-2 flex justify-end">
+                    <div className="pt-2 flex items-center justify-between">
+                      <div>
+                        {!msg.is_read && (
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            className="h-8 text-xs text-muted-foreground hover:text-foreground"
+                            onClick={async () => {
+                              try {
+                                await messageService.markAsRead(msg.id)
+                                setReceivedMessages((prev) =>
+                                  prev.map((m) => (m.id === msg.id ? { ...m, is_read: true } : m)),
+                                )
+                              } catch {
+                                /* intentionally ignored */
+                              }
+                            }}
+                          >
+                            Marcar como lida
+                          </Button>
+                        )}
+                      </div>
+
+                      {msg.buyer_phone && (
                         <Button
                           asChild
                           variant="outline"
@@ -151,8 +185,8 @@ export default function Messages() {
                             Responder via WhatsApp
                           </a>
                         </Button>
-                      </div>
-                    )}
+                      )}
+                    </div>
                   </CardContent>
                 </Card>
               ))}
