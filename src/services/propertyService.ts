@@ -21,9 +21,18 @@ import novoEstrelaVarandaImg from '@/assets/3-be5e6.png'
 import novoEstrelaCozinhaImg from '@/assets/4-b0be2.png'
 import novoEstrelaVaranda2Img from '@/assets/5-bb0e1.png'
 import novoEstrelaTanqueImg from '@/assets/6-c78c3.png'
+import monteCarloCapaImg from '@/assets/1-dfe79.png'
+import monteCarloPortariaImg from '@/assets/3-d7f5e.png'
+import monteCarloFichaImg from '@/assets/5-fbe72.png'
 
 // Mapa de imagens reais estáticas salvas no projeto
 const LOCAL_IMAGES_MAP: Record<string, string> = {
+  'monte-carlo-capa': monteCarloCapaImg,
+  'monte-carlo-portaria': monteCarloPortariaImg,
+  'monte-carlo-ficha': monteCarloFichaImg,
+  '1-dfe79.png': monteCarloCapaImg,
+  '3-d7f5e.png': monteCarloPortariaImg,
+  '5-fbe72.png': monteCarloFichaImg,
   'novo-estrela-fachada': novoEstrelaFachadaImg,
   'novo-estrela-interior': novoEstrelaInteriorImg,
   'novo-estrela-varanda': novoEstrelaVarandaImg,
@@ -114,6 +123,9 @@ export const propertyService = {
       'novo-estrela-cozinha': 'modern-kitchen-counter',
       'novo-estrela-varanda-2': 'porch-patio-house',
       'novo-estrela-tanque': 'laundry-area-sink',
+      'monte-carlo-capa': 'luxury-resort-swimming-pool',
+      'monte-carlo-portaria': 'gated-community-entrance-resort',
+      'monte-carlo-ficha': 'modern-luxury-triplex-house',
     }
     const key = property.images?.[index]
     if (key && reservedKeyQueries[key]) {
@@ -151,6 +163,9 @@ export const propertyService = {
       'novo-estrela-cozinha': 'modern-kitchen-counter',
       'novo-estrela-varanda-2': 'porch-patio-house',
       'novo-estrela-tanque': 'laundry-area-sink',
+      'monte-carlo-capa': 'luxury-resort-swimming-pool',
+      'monte-carlo-portaria': 'gated-community-entrance-resort',
+      'monte-carlo-ficha': 'modern-luxury-triplex-house',
     }
 
     if (property.images && property.images.length > 0) {
