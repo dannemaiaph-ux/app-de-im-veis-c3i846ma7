@@ -6,6 +6,9 @@ import churrasqueiraImg from '@/assets/churrasqueira-60818.png'
 import varandaPiscinaImg from '@/assets/vista-da-sacda-6c4b7.png'
 import salaoFestasImg from '@/assets/espaco-gourmet-6850e.png'
 import piscinaQuadraImg from '@/assets/piscina-adulto-infantil-8cdfa.png'
+import japimFachadaImg from '@/assets/casajapim2-c9c6b.jpeg'
+import japimEntradaImg from '@/assets/japim6-04f0e.jpeg'
+import japimBancadaImg from '@/assets/japim4-e7144.jpeg'
 
 // Mapa de imagens reais estáticas salvas no projeto
 const LOCAL_IMAGES_MAP: Record<string, string> = {
@@ -21,6 +24,12 @@ const LOCAL_IMAGES_MAP: Record<string, string> = {
   'vista-da-sacda-6c4b7.png': varandaPiscinaImg,
   'espaco-gourmet-6850e.png': salaoFestasImg,
   'piscina-adulto-infantil-8cdfa.png': piscinaQuadraImg,
+  'japim-fachada': japimFachadaImg,
+  'japim-entrada': japimEntradaImg,
+  'japim-bancada': japimBancadaImg,
+  'casajapim2-c9c6b.jpeg': japimFachadaImg,
+  'japim6-04f0e.jpeg': japimEntradaImg,
+  'japim4-e7144.jpeg': japimBancadaImg,
 }
 
 function resolveImageItem(property: Property, imageKey: string): string {
