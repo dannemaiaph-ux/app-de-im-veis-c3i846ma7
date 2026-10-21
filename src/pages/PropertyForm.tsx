@@ -23,6 +23,7 @@ import {
   AlertCircle,
   ArrowLeft,
   CheckCircle2,
+  Sparkles,
   Image as ImageIcon,
 } from 'lucide-react'
 
@@ -42,6 +43,7 @@ export default function PropertyForm() {
   const [type, setType] = useState<PropertyType>('apartamento')
   const [purpose, setPurpose] = useState<'venda' | 'aluguel'>('venda')
   const [isCaixaPartner, setIsCaixaPartner] = useState(false)
+  const [destaque, setDestaque] = useState(false)
   const [price, setPrice] = useState<string>('')
   const [city, setCity] = useState('Castanhal')
   const [state, setState] = useState('PA')
@@ -83,6 +85,7 @@ export default function PropertyForm() {
         setType(prop.type)
         setPurpose(prop.purpose || 'venda')
         setIsCaixaPartner(Boolean(prop.is_caixa_partner))
+        setDestaque(Boolean(prop.destaque))
         setPrice(String(prop.price))
         setCity(prop.city)
         setState(prop.state)
@@ -149,6 +152,7 @@ export default function PropertyForm() {
       formData.append('type', type)
       formData.append('purpose', purpose)
       formData.append('is_caixa_partner', String(isCaixaPartner))
+      formData.append('destaque', String(destaque))
       formData.append('price', String(Number(price)))
       formData.append('city', city.trim())
       formData.append('state', state.trim().toUpperCase())
@@ -311,21 +315,40 @@ export default function PropertyForm() {
                 </div>
               </div>
 
-              {/* Flag Convênio / Financiamento Caixa */}
-              <div className="flex items-center gap-2 p-3 rounded-lg border bg-amber-500/5 border-amber-500/20">
-                <input
-                  type="checkbox"
-                  id="isCaixaPartner"
-                  checked={isCaixaPartner}
-                  onChange={(e) => setIsCaixaPartner(e.target.checked)}
-                  className="h-4 w-4 rounded border-amber-400 text-primary focus:ring-primary cursor-pointer"
-                />
-                <label
-                  htmlFor="isCaixaPartner"
-                  className="text-xs sm:text-sm font-medium cursor-pointer text-foreground"
-                >
-                  Imóvel financiado pela Caixa Econômica Federal (Correspondente Caixa Aqui)
-                </label>
+              {/* Opções e Destaque */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="flex items-center gap-2 p-3 rounded-lg border bg-amber-500/5 border-amber-500/20">
+                  <input
+                    type="checkbox"
+                    id="isCaixaPartner"
+                    checked={isCaixaPartner}
+                    onChange={(e) => setIsCaixaPartner(e.target.checked)}
+                    className="h-4 w-4 rounded border-amber-400 text-primary focus:ring-primary cursor-pointer"
+                  />
+                  <label
+                    htmlFor="isCaixaPartner"
+                    className="text-xs sm:text-sm font-medium cursor-pointer text-foreground"
+                  >
+                    Financiamento Caixa (Correspondente Caixa Aqui)
+                  </label>
+                </div>
+
+                <div className="flex items-center gap-2 p-3 rounded-lg border bg-primary/5 border-primary/20">
+                  <input
+                    type="checkbox"
+                    id="destaque"
+                    checked={destaque}
+                    onChange={(e) => setDestaque(e.target.checked)}
+                    className="h-4 w-4 rounded border-primary/40 text-primary focus:ring-primary cursor-pointer"
+                  />
+                  <label
+                    htmlFor="destaque"
+                    className="text-xs sm:text-sm font-medium cursor-pointer text-foreground flex items-center gap-1.5"
+                  >
+                    <Sparkles className="h-3.5 w-3.5 text-amber-500" />
+                    Anúncio em destaque (aparece primeiro na página inicial)
+                  </label>
+                </div>
               </div>
 
               <div className="space-y-1.5">

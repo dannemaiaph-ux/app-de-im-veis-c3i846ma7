@@ -5,7 +5,7 @@ import { propertyService } from '@/services/propertyService'
 import { formatCurrency, formatArea, getTypeLabel, getStatusBadge } from '@/lib/formatters'
 import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-import { Bed, Bath, Square, Car, MapPin } from 'lucide-react'
+import { Bed, Bath, Square, Car, MapPin, Sparkles } from 'lucide-react'
 
 interface PropertyCardProps {
   property: Property
@@ -28,12 +28,18 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property }) => {
           loading="lazy"
         />
         <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
+          {property.destaque && (
+            <Badge className="bg-amber-500 hover:bg-amber-600 text-white border-transparent font-semibold shadow-xs flex items-center gap-1">
+              <Sparkles className="h-3 w-3" />
+              Destaque
+            </Badge>
+          )}
           <Badge className="bg-background/90 text-foreground backdrop-blur-xs font-semibold shadow-xs">
             {getTypeLabel(property.type)}
           </Badge>
           {(property.is_caixa_partner ||
             property.description?.includes('Correspondente Caixa')) && (
-            <Badge className="bg-amber-500 hover:bg-amber-600 text-white border-transparent text-[11px] font-semibold">
+            <Badge className="bg-cyan-600 hover:bg-cyan-700 text-white border-transparent text-[11px] font-semibold">
               Financiamento Caixa
             </Badge>
           )}{' '}

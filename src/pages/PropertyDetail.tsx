@@ -24,6 +24,7 @@ import {
   ShieldCheck,
   Check,
   AlertCircle,
+  Sparkles,
 } from 'lucide-react'
 
 export default function PropertyDetail() {
@@ -147,11 +148,17 @@ export default function PropertyDetail() {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b pb-6">
         <div className="space-y-2">
           <div className="flex flex-wrap items-center gap-2">
+            {property.destaque && (
+              <Badge className="bg-amber-500 hover:bg-amber-600 text-white border-transparent font-semibold shadow-xs flex items-center gap-1">
+                <Sparkles className="h-3 w-3" />
+                Imóvel em Destaque
+              </Badge>
+            )}
             <Badge className="bg-primary/10 text-primary hover:bg-primary/20 border-transparent font-semibold">
               {getTypeLabel(property.type)}
             </Badge>
             <Badge className={`${statusBadge.color} border`}>{statusBadge.label}</Badge>
-          </div>
+          </div>{' '}
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-foreground">
             {property.title}
           </h1>

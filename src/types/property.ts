@@ -25,6 +25,7 @@ export interface Property {
   type: PropertyType
   purpose?: PropertyPurpose
   is_caixa_partner?: boolean
+  destaque?: boolean
   price: number
   city: string
   state: string

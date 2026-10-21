@@ -154,7 +154,7 @@ export const propertyService = {
 
     const records = await pb.collection('properties').getFullList<Property>({
       filter: filterString,
-      sort: '-created',
+      sort: '-destaque,-created',
       expand: 'seller',
     })
 
