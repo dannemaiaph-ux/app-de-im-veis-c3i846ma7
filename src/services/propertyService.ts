@@ -3,15 +3,24 @@ import { Property, PropertyFilterOptions } from '@/types/property'
 import fachadaImg from '@/assets/fachada-torres-59cd5.png'
 import academiaImg from '@/assets/academia-equipada-a6755.png'
 import churrasqueiraImg from '@/assets/churrasqueira-60818.png'
+import varandaPiscinaImg from '@/assets/vista-da-sacda-6c4b7.png'
+import salaoFestasImg from '@/assets/espaco-gourmet-6850e.png'
+import piscinaQuadraImg from '@/assets/piscina-adulto-infantil-8cdfa.png'
 
 // Mapa de imagens reais estáticas salvas no projeto
 const LOCAL_IMAGES_MAP: Record<string, string> = {
   'foz-fachada': fachadaImg,
   'foz-academia': academiaImg,
   'foz-churrasqueira': churrasqueiraImg,
+  'foz-varanda-piscina': varandaPiscinaImg,
+  'foz-salao-festas': salaoFestasImg,
+  'foz-piscina-quadra': piscinaQuadraImg,
   'fachada-torres-59cd5.png': fachadaImg,
   'academia-equipada-a6755.png': academiaImg,
   'churrasqueira-60818.png': churrasqueiraImg,
+  'vista-da-sacda-6c4b7.png': varandaPiscinaImg,
+  'espaco-gourmet-6850e.png': salaoFestasImg,
+  'piscina-adulto-infantil-8cdfa.png': piscinaQuadraImg,
 }
 
 function resolveImageItem(property: Property, imageKey: string): string {
