@@ -1,5 +1,36 @@
 import pb from '@/lib/pocketbase/client'
 import { Property, PropertyFilterOptions } from '@/types/property'
+import fachadaImg from '@/assets/fachada-torres-59cd5.png'
+import academiaImg from '@/assets/academia-equipada-a6755.png'
+import churrasqueiraImg from '@/assets/churrasqueira-60818.png'
+
+// Mapa de imagens reais estáticas salvas no projeto
+const LOCAL_IMAGES_MAP: Record<string, string> = {
+  'foz-fachada': fachadaImg,
+  'foz-academia': academiaImg,
+  'foz-churrasqueira': churrasqueiraImg,
+  'fachada-torres-59cd5.png': fachadaImg,
+  'academia-equipada-a6755.png': academiaImg,
+  'churrasqueira-60818.png': churrasqueiraImg,
+}
+
+function resolveImageItem(property: Property, imageKey: string): string {
+  if (!imageKey) return ''
+  // 1. Chave ou arquivo mapeado localmente
+  if (LOCAL_IMAGES_MAP[imageKey]) {
+    return LOCAL_IMAGES_MAP[imageKey]
+  }
+  // 2. URL completa externa ou local
+  if (
+    imageKey.startsWith('http://') ||
+    imageKey.startsWith('https://') ||
+    imageKey.startsWith('/')
+  ) {
+    return imageKey
+  }
+  // 3. Arquivo persistido no PocketBase storage
+  return pb.files.getURL(property, imageKey)
+}
 
 export const propertyService = {
   /**
@@ -7,7 +38,8 @@ export const propertyService = {
    */
   getImageUrl(property: Property, index = 0): string {
     if (property.images && property.images.length > index && property.images[index]) {
-      return pb.files.getURL(property, property.images[index])
+      const resolved = resolveImageItem(property, property.images[index])
+      if (resolved) return resolved
     }
     // Fallback curated Skip CDN placeholder by type
     const queryMap: Record<string, string> = {
@@ -24,7 +56,7 @@ export const propertyService = {
 
   getAllImageUrls(property: Property): string[] {
     if (property.images && property.images.length > 0) {
-      return property.images.map((img) => pb.files.getURL(property, img))
+      return property.images.map((img) => resolveImageItem(property, img)).filter(Boolean)
     }
     const queryMap: Record<string, string[]> = {
       casa: ['modern-house', 'house-interior', 'luxury-pool'],
