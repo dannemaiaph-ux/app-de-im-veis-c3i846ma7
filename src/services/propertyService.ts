@@ -15,9 +15,18 @@ import japimQuartoImg from '@/assets/japim15-dd9b7.jpeg'
 import japimQuartoExtraImg from '@/assets/japim11-6d3b0.jpeg'
 import japimServicoImg from '@/assets/japim9-c8f77.jpeg'
 import japimAreaExternaImg from '@/assets/casajapim1-eb617.jpeg'
+import novoEstrelaFachadaImg from '@/assets/casa-venda-n.estrela-f5278.png'
+import novoEstrelaInteriorImg from '@/assets/2-9d181.png'
+import novoEstrelaVarandaImg from '@/assets/3-be5e6.png'
 
 // Mapa de imagens reais estáticas salvas no projeto
 const LOCAL_IMAGES_MAP: Record<string, string> = {
+  'novo-estrela-fachada': novoEstrelaFachadaImg,
+  'novo-estrela-interior': novoEstrelaInteriorImg,
+  'novo-estrela-varanda': novoEstrelaVarandaImg,
+  'casa-venda-n.estrela-f5278.png': novoEstrelaFachadaImg,
+  '2-9d181.png': novoEstrelaInteriorImg,
+  '3-be5e6.png': novoEstrelaVarandaImg,
   'foz-fachada': fachadaImg,
   'foz-academia': academiaImg,
   'foz-churrasqueira': churrasqueiraImg,
@@ -90,6 +99,9 @@ export const propertyService = {
       'japim-servico': 'laundry-room-sink',
       'japim-integrado': 'open-living-room',
       'japim-area-externa': 'patio-terrace-house',
+      'novo-estrela-fachada': 'brazilian-house-facade',
+      'novo-estrela-interior': 'marble-floor-living-room',
+      'novo-estrela-varanda': 'covered-porch-garage',
     }
     const key = property.images?.[index]
     if (key && reservedKeyQueries[key]) {
@@ -121,6 +133,9 @@ export const propertyService = {
       'japim-servico': 'laundry-room-sink',
       'japim-integrado': 'open-living-room',
       'japim-area-externa': 'patio-terrace-house',
+      'novo-estrela-fachada': 'brazilian-house-facade',
+      'novo-estrela-interior': 'marble-floor-living-room',
+      'novo-estrela-varanda': 'covered-porch-garage',
     }
 
     if (property.images && property.images.length > 0) {
