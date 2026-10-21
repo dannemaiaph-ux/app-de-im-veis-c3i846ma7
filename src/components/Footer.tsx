@@ -74,9 +74,14 @@ export const Footer: React.FC = () => {
               ética, transparência e resultados.
             </p>
 
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-cyan-950/70 border border-cyan-800/50 text-cyan-300 text-xs font-semibold">
-              <Award className="h-4 w-4 text-cyan-400" />
-              CRECI 3167 • Caixa Econômica Federal
+            <div className="flex flex-col gap-1.5">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-cyan-950/70 border border-cyan-800/50 text-cyan-300 text-xs font-semibold">
+                <Award className="h-4 w-4 text-cyan-400 shrink-0" />
+                <span>CRECI PJ J1315 • Caixa Econômica Federal</span>
+              </div>
+              <p className="text-[11px] text-slate-400 pl-1">
+                Resp. Técnico: Ocivaldo Lima (CRECI 3167)
+              </p>
             </div>
 
             <div className="space-y-1 pt-1">
@@ -251,10 +256,15 @@ export const Footer: React.FC = () => {
             </ul>
 
             <div className="pt-2">
-              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-                <p className="text-[11px] font-bold text-cyan-400 uppercase">
-                  Correspondente Bancário
-                </p>
+              <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <p className="text-[11px] font-bold text-cyan-400 uppercase">
+                    Correspondente Bancário
+                  </p>
+                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-800/60 font-mono font-bold">
+                    CRECI PJ J1315
+                  </span>
+                </div>
                 <p className="text-xs text-slate-300 font-semibold">Ocivaldo Lima — CRECI 3167</p>
                 <p className="text-[11px] text-slate-400">Correspondente Caixa Econômica Federal</p>
               </div>

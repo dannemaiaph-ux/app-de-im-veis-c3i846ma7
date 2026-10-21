@@ -49,8 +49,8 @@ export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({
               👋 Olá! Como podemos ajudar você hoje? Fale com nossa equipe sobre compra, venda ou
               financiamento Caixa.
             </p>
-            <p className="text-[11px] text-muted-foreground">
-              Correspondente Caixa Econômica Federal • CRECI 3167
+            <p className="text-[11px] text-muted-foreground leading-tight">
+              Correspondente Caixa Econômica Federal • CRECI PJ J1315 / CRECI 3167
             </p>
           </div>
 

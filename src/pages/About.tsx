@@ -22,6 +22,9 @@ import {
   ChevronDown,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import herminioPhoto from '@/assets/herminio-cc331.jpeg'
+import monalisaPhoto from '@/assets/monalisa-61c25.jpeg'
+import ocivaldoPhoto from '@/assets/lima-6bcc7.jpeg'
 import {
   Accordion,
   AccordionContent,
@@ -46,7 +49,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     creci: 'CRECI 3167',
     role: 'Gestor de Imóveis',
     experience: '+20 anos de experiência no mercado imobiliário paraense',
-    photo: 'https://img.usecurling.com/ppl/medium?gender=male&seed=3167',
+    photo: ocivaldoPhoto,
     isLeader: true,
     bankingBadge: 'Correspondente Caixa Econômica Federal',
     whatsapp: '5591988068000',
@@ -64,7 +67,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     creci: 'CRECI 19445',
     role: 'Corretora Parceira',
     experience: 'Consultoria personalizada e atendimento exclusivo',
-    photo: 'https://img.usecurling.com/ppl/medium?gender=female&seed=19445',
+    photo: monalisaPhoto,
     whatsapp: '5591988068000',
   },
   {
@@ -72,7 +75,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     creci: 'CRECI 7375',
     role: 'Corretor Parceiro',
     experience: 'Focado em investimentos e oportunidades comerciais',
-    photo: 'https://img.usecurling.com/ppl/medium?gender=male&seed=7375',
+    photo: herminioPhoto,
     whatsapp: '5591988068000',
   },
 ]
@@ -208,9 +211,13 @@ export const About: React.FC = () => {
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-cyan-500/10 blur-3xl pointer-events-none rounded-full" />
 
         <div className="container max-w-5xl mx-auto px-4 sm:px-6 text-center space-y-8 relative z-10">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-xs sm:text-sm font-semibold tracking-wide">
-            <Sparkles className="h-4 w-4 text-cyan-400" />
-            Corretora MODELO | Imóveis e Investimentos
+          <div className="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-xs sm:text-sm font-semibold tracking-wide">
+            <Sparkles className="h-4 w-4 text-cyan-400 shrink-0" />
+            <span>Corretora MODELO | Imóveis e Investimentos</span>
+            <span className="hidden sm:inline text-cyan-500">•</span>
+            <span className="px-2 py-0.5 rounded-full bg-cyan-400/20 text-cyan-200 text-xs font-bold">
+              CRECI PJ J1315
+            </span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.15] text-white">
@@ -257,11 +264,16 @@ export const About: React.FC = () => {
               <span className="text-xs sm:text-sm text-slate-400 font-medium">Anos no Pará</span>
             </div>
             <div className="space-y-1">
-              <span className="block text-2xl sm:text-4xl font-extrabold text-cyan-400">
-                CRECI 3167
-              </span>
-              <span className="text-xs sm:text-sm text-slate-400 font-medium">
-                Registro Oficial
+              <div className="flex flex-col items-center justify-center">
+                <span className="text-xl sm:text-2xl font-black text-cyan-400 leading-tight">
+                  CRECI PJ J1315
+                </span>
+                <span className="text-xs text-cyan-300/80 font-medium">
+                  Resp. Técnico CRECI 3167
+                </span>
+              </div>
+              <span className="text-xs sm:text-sm text-slate-400 font-medium block">
+                Registros Oficiais
               </span>
             </div>
             <div className="space-y-1">
@@ -322,21 +334,28 @@ export const About: React.FC = () => {
               <div className="absolute top-0 right-0 w-32 h-32 bg-cyan-500/10 rounded-full blur-2xl" />
 
               {/* Foto com moldura ciano */}
-              <div className="relative mx-auto w-32 h-32 rounded-full p-1 bg-gradient-to-tr from-cyan-500 to-emerald-400 shadow-xl">
+              <div className="relative mx-auto w-36 h-36 rounded-full p-1 bg-gradient-to-tr from-cyan-500 to-emerald-400 shadow-xl">
                 <img
-                  src="https://img.usecurling.com/ppl/medium?gender=male&seed=3167"
+                  src={ocivaldoPhoto}
                   alt="Ocivaldo Lima"
-                  className="w-full h-full rounded-full object-cover"
+                  className="w-full h-full rounded-full object-cover object-top"
                 />
               </div>
 
               <div>
                 <h3 className="text-2xl font-black text-white">Ocivaldo Lima</h3>
-                <div className="inline-flex items-center gap-1.5 mt-1 px-3 py-0.5 rounded-full bg-cyan-950 border border-cyan-700/60 text-cyan-300 font-bold text-xs uppercase tracking-wide">
-                  <Award className="h-3.5 w-3.5" />
-                  CRECI 3167
+                <div className="flex flex-wrap items-center justify-center gap-2 mt-1">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-cyan-950 border border-cyan-700/60 text-cyan-300 font-bold text-xs uppercase tracking-wide">
+                    <Award className="h-3.5 w-3.5" />
+                    CRECI 3167
+                  </div>
+                  <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-slate-300 font-semibold text-xs">
+                    Corretora MODELO • CRECI PJ J1315
+                  </div>
                 </div>
-                <p className="text-xs text-cyan-400 font-semibold mt-1">Gestor de Imóveis</p>
+                <p className="text-xs text-cyan-400 font-semibold mt-1.5">
+                  Gestor de Imóveis &amp; Responsável Técnico
+                </p>
               </div>
 
               {/* BADGE DESTACADA DO CORRESPONDENTE CAIXA (Exigida pelo usuário) */}
@@ -399,7 +418,9 @@ export const About: React.FC = () => {
                 <img
                   src={member.photo}
                   alt={member.name}
-                  className="w-24 h-24 rounded-full object-cover ring-4 ring-muted shadow-sm"
+                  className={`w-24 h-24 rounded-full object-cover ring-4 ring-muted shadow-sm ${
+                    member.name === 'Herminio Pontes' ? 'object-top' : 'object-center'
+                  }`}
                 />
                 {member.isLeader && (
                   <span
@@ -752,9 +773,12 @@ export const About: React.FC = () => {
             </Button>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-6 pt-4 text-xs text-slate-400 border-t border-slate-800/80 max-w-xl mx-auto relative z-10">
+          <div className="flex flex-wrap items-center justify-center gap-6 pt-4 text-xs text-slate-400 border-t border-slate-800/80 max-w-2xl mx-auto relative z-10">
+            <span className="flex items-center gap-1.5 font-semibold text-slate-200">
+              <Award className="h-4 w-4 text-cyan-400" /> CRECI PJ J1315
+            </span>
             <span className="flex items-center gap-1.5">
-              <Award className="h-4 w-4 text-cyan-400" /> CRECI 3167
+              <Award className="h-4 w-4 text-cyan-400" /> CRECI 3167 (Ocivaldo Lima)
             </span>
             <span className="flex items-center gap-1.5">
               <ShieldCheck className="h-4 w-4 text-cyan-400" /> +20 anos no Pará
