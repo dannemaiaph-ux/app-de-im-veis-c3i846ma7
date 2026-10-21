@@ -1,5 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import logoModelo from '@/assets/modeloimoveisinvestimento-logotrans-3dfd9.png'
 import {
   Phone,
   MessageCircle,
@@ -51,12 +52,12 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Coluna 1: Empresa & Institucional */}
           <div className="space-y-4">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900 p-1 border border-cyan-800/40 shadow-xs shrink-0 overflow-hidden">
+            <div className="flex items-center gap-3">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white p-1.5 shadow-md border border-slate-200/80 shrink-0">
                 <img
-                  src="/logo-modelo.png"
-                  alt="Corretora MODELO"
-                  className="h-full w-full object-contain"
+                  src={logoModelo}
+                  alt="Logo Corretora MODELO"
+                  className="h-full w-full object-contain select-none"
                 />
               </div>
               <div className="flex flex-col">

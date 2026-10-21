@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
+import logoModelo from '@/assets/modeloimoveisinvestimento-logotrans-3dfd9.png'
 import { useAuth } from '@/context/AuthContext'
 import { Button } from '@/components/ui/button'
 import {
@@ -53,20 +54,23 @@ export const Navbar: React.FC = () => {
         {/* Brand / Logo */}
         <Link
           to="/"
-          className="flex items-center gap-2.5 group transition-opacity hover:opacity-90"
+          className="flex items-center gap-2.5 sm:gap-3 group transition-opacity hover:opacity-95"
+          aria-label="Ir para página inicial da Corretora MODELO"
         >
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-slate-950 via-slate-900 to-cyan-950 p-1 border border-cyan-800/40 shadow-sm shrink-0 overflow-hidden">
+          {/* Logo container: fundo branco/off-white com sombra sutil para garantir contraste perfeito */}
+          <div className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-white p-1.5 shadow-sm border border-slate-200/80 shrink-0 group-hover:shadow transition-shadow">
             <img
-              src="/logo-modelo.png"
-              alt="Corretora MODELO"
-              className="h-full w-full object-contain"
+              src={logoModelo}
+              alt="Logo Corretora MODELO"
+              className="h-full w-full object-contain select-none"
+              loading="eager"
             />
           </div>
-          <div className="flex flex-col">
+          <div className="flex flex-col justify-center">
             <span className="font-extrabold text-base sm:text-lg leading-tight tracking-tight text-foreground flex items-center gap-1">
               Corretora <span className="text-primary font-black">MODELO</span>
             </span>
-            <span className="text-[10px] text-cyan-600 dark:text-cyan-400 font-bold uppercase tracking-wider">
+            <span className="text-[10px] sm:text-[11px] text-cyan-600 dark:text-cyan-400 font-bold uppercase tracking-wider">
               Imóveis & Investimentos
             </span>
           </div>
@@ -218,7 +222,26 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-b bg-background px-4 pt-2 pb-6 space-y-3 animate-in slide-in-from-top-2 duration-200">
+        <div className="md:hidden border-b bg-background px-4 pt-3 pb-6 space-y-3 animate-in slide-in-from-top-2 duration-200">
+          {/* Brand highlight inside mobile menu */}
+          <div className="flex items-center gap-3 pb-3 border-b border-border/60">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white p-1.5 shadow-xs border border-slate-200/80 shrink-0">
+              <img
+                src={logoModelo}
+                alt="Logo Corretora MODELO"
+                className="h-full w-full object-contain"
+              />
+            </div>
+            <div className="flex flex-col">
+              <span className="font-extrabold text-sm leading-tight text-foreground">
+                Corretora <span className="text-primary font-black">MODELO</span>
+              </span>
+              <span className="text-[10px] text-cyan-600 font-bold uppercase tracking-wider">
+                Castanhal • Belém • Pará
+              </span>
+            </div>
+          </div>
+
           <nav className="flex flex-col space-y-1">
             <Link
               to="/"
