@@ -1,4 +1,7 @@
-export function formatCurrency(value: number): string {
+export function formatCurrency(value?: number | null): string {
+  if (value === undefined || value === null || value === 0) {
+    return 'Sob consulta'
+  }
   return new Intl.NumberFormat('pt-BR', {
     style: 'currency',
     currency: 'BRL',

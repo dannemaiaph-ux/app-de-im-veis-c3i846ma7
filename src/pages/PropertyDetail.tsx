@@ -170,7 +170,7 @@ export default function PropertyDetail() {
           <span className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
             {formatCurrency(property.price)}
           </span>
-          {property.area && property.area > 0 && (
+          {property.price > 0 && property.area && property.area > 0 && (
             <span className="text-xs text-muted-foreground block mt-0.5">
               ~ {formatCurrency(Math.round(property.price / property.area))}/m²
             </span>
@@ -340,13 +340,24 @@ export default function PropertyDetail() {
               </div>
             </div>
 
-            {/* Interest Modal Trigger */}
+            {/* Direct WhatsApp Contact Button (Corretor Lima) */}
+            <a
+              href={`https://wa.me/5591988068000?text=${encodeURIComponent(
+                `Olá Corretor Lima! Tenho interesse no imóvel "${property.title}" (${property.city} - ${property.state}). Gostaria de mais detalhes e de agendar uma conversa.`,
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-md transition-all hover:scale-[1.01]"
+            >
+              Falar no WhatsApp (91) 98806-8000
+            </a>
+
+            {/* Interest Modal Trigger for internal app messaging */}
             <InterestModal property={property} />
 
             <div className="text-[11px] text-muted-foreground text-center space-y-1 pt-2">
               <p>
-                Segurança Corretora MODELO: negociações diretas e protegidas via
-                www.corretoramodelo.com.
+                Segurança Corretora MODELO: CRECI PJ J1315 • Resp. Técnico Ocivaldo Lima CRECI 3167.
               </p>
               <p>Anúncio publicado em {new Date(property.created).toLocaleDateString('pt-BR')}</p>
             </div>

@@ -39,6 +39,8 @@ interface TeamMember {
   role: string
   experience: string
   photo: string
+  photoPosition?: string
+  photoScale?: string
   isLeader?: boolean
   bankingBadge?: string
   whatsapp: string
@@ -51,6 +53,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     role: 'Gestor de Imóveis',
     experience: '+20 anos de experiência no mercado imobiliário paraense',
     photo: ocivaldoPhoto,
+    photoPosition: 'object-top',
     isLeader: true,
     bankingBadge: 'Correspondente Caixa Econômica Federal',
     whatsapp: '5591988068000',
@@ -61,6 +64,8 @@ const TEAM_MEMBERS: TeamMember[] = [
     role: 'Corretor Parceiro',
     experience: 'Especialista em empreendimentos residenciais',
     photo: douglasPhoto,
+    photoPosition: 'object-[center_15%]',
+    photoScale: 'scale-110',
     whatsapp: '5591988068000',
   },
   {
@@ -69,6 +74,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     role: 'Corretora Parceira',
     experience: 'Consultoria personalizada e atendimento exclusivo',
     photo: monalisaPhoto,
+    photoPosition: 'object-center',
     whatsapp: '5591988068000',
   },
   {
@@ -77,6 +83,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     role: 'Corretor Parceiro',
     experience: 'Focado em investimentos e oportunidades comerciais',
     photo: herminioPhoto,
+    photoPosition: 'object-top',
     whatsapp: '5591988068000',
   },
 ]
@@ -416,15 +423,15 @@ export const About: React.FC = () => {
               }`}
             >
               <div className="relative">
-                <img
-                  src={member.photo}
-                  alt={member.name}
-                  className={`w-24 h-24 rounded-full object-cover ring-4 ring-muted shadow-sm ${
-                    member.name === 'Herminio Pontes' || member.name === 'Douglas Santos'
-                      ? 'object-top'
-                      : 'object-center'
-                  }`}
-                />
+                <div className="w-24 h-24 rounded-full overflow-hidden ring-4 ring-muted shadow-sm">
+                  <img
+                    src={member.photo}
+                    alt={member.name}
+                    className={`w-full h-full rounded-full object-cover ${
+                      member.photoPosition || 'object-center'
+                    } ${member.photoScale || ''}`}
+                  />
+                </div>
                 {member.isLeader && (
                   <span
                     title="Líder Técnico & Correspondente Caixa"
