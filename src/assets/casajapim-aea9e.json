@@ -1,0 +1,194 @@
+{
+  "versao": "1.0",
+  "origem": {
+    "arquivo": "AN - casa B.Japiim.zip",
+    "quantidade_imagens": 10,
+    "tipo_conversao": "Descrição estruturada a partir da inspeção visual dos PNGs",
+    "limitacoes": [
+      "Não é o código-fonte original das artes e não recupera camadas editáveis.",
+      "Imagens não incorporadas em base64; os nomes referenciam arquivos do ZIP original.",
+      "Cores e estilos são aproximações visuais; fontes não identificadas.",
+      "Textos pequenos não integralmente transcritos."
+    ]
+  },
+  "imovel": {
+    "finalidade": "venda",
+    "tipo": "casa",
+    "localizacao": {
+      "denominacoes_nas_artes": ["Conjunto Japim", "Bairro do Japim"],
+      "cidade": "Castanhal",
+      "uf": "PA",
+      "observacao": "O nome do ZIP utiliza Japiim; as artes utilizam Japim. Confirmar grafia oficial antes de republicar."
+    },
+    "preco": null,
+    "area_terreno_m2": null,
+    "area_construida_m2": null,
+    "quartos": null,
+    "suites": null,
+    "vagas": null,
+    "observacao": "Valores nulos indicam informações não fornecidas explicitamente nas artes."
+  },
+  "marca": {
+    "nome_visivel": "Modelo Imóveis Investimentos",
+    "contato": {
+      "canal": "WhatsApp",
+      "numero_como_exibido": "9198582 8740",
+      "numero_formatado": "(91) 98582-8740"
+    }
+  },
+  "design": {
+    "orientacao": "vertical",
+    "estilo": "Publicidade imobiliária com fotografias e sobreposições gráficas",
+    "paleta_aproximada": ["laranja intenso", "azul ciano", "creme", "branco", "cinza escuro"],
+    "tipografia": {
+      "titulos": "Sem serifa, em peso forte, com formas arredondadas",
+      "apoio": "Sem serifa, mais fina",
+      "familias_exatas": null
+    },
+    "elementos_recorrentes": [
+      "Faixa curva ciano na região superior esquerda",
+      "Título grande no topo",
+      "Bloco laranja curvo no canto inferior direito",
+      "Ícone branco de telefone",
+      "Número em cápsula clara",
+      "Ícones de localização e trajetos pontilhados em algumas peças"
+    ]
+  },
+  "pecas": [
+    {
+      "ordem": 1,
+      "arquivo": "1.png",
+      "formato": "PNG",
+      "largura_px": 1080,
+      "altura_px": 1350,
+      "tamanho_bytes": 2080912,
+      "descricao_visual": "Foto de casal sorrindo em ambiente doméstico; homem atrás da mulher; sobreposição escura, moldura fina arredondada, logotipo e contato na metade inferior.",
+      "textos_principais_visiveis": [
+        "Seu novo lar está aqui!",
+        "MODELO IMÓVEIS INVESTIMENTOS",
+        "WhatsApp",
+        "9198582 8740"
+      ]
+    },
+    {
+      "ordem": 2,
+      "arquivo": "2.png",
+      "formato": "PNG",
+      "largura_px": 1080,
+      "altura_px": 1350,
+      "tamanho_bytes": 1617791,
+      "descricao_visual": "Fotografia externa da fachada e do muro, em perspectiva pela calçada.",
+      "textos_principais_visiveis": ["Conjunto Japim", "Castanhal Pa", "9198582 8740"]
+    },
+    {
+      "ordem": 3,
+      "arquivo": "3.png",
+      "formato": "PNG",
+      "largura_px": 1080,
+      "altura_px": 1350,
+      "tamanho_bytes": 772118,
+      "descricao_visual": "Fotografia de entrada com porta de vidro e piso claro.",
+      "textos_principais_visiveis": ["Conjunto Japim", "Castanhal Pa", "9198582 8740"]
+    },
+    {
+      "ordem": 4,
+      "arquivo": "4.png",
+      "formato": "PNG",
+      "largura_px": 1080,
+      "altura_px": 1350,
+      "tamanho_bytes": 670481,
+      "descricao_visual": "Fotografia interna com bancada e revestimento de aparência marmorizada.",
+      "textos_principais_visiveis": ["Conjunto Japim", "Castanhal Pa", "9198582 8740"]
+    },
+    {
+      "ordem": 5,
+      "arquivo": "5.png",
+      "formato": "PNG",
+      "largura_px": 1080,
+      "altura_px": 1350,
+      "tamanho_bytes": 601397,
+      "descricao_visual": "Fotografia de ambiente interno integrado, piso claro e aberturas para outros ambientes.",
+      "textos_principais_visiveis": ["Conjunto Japim", "Castanhal Pa", "9198582 8740"]
+    },
+    {
+      "ordem": 6,
+      "arquivo": "6.png",
+      "formato": "PNG",
+      "largura_px": 1080,
+      "altura_px": 1350,
+      "tamanho_bytes": 1713400,
+      "descricao_visual": "Montagem de fotografias de área externa, pátio e área coberta com telhas.",
+      "textos_principais_visiveis": [
+        "Imóvel á Venda",
+        "9198582 8740",
+        "Bairro do Japim",
+        "Castanhal Pa"
+      ]
+    },
+    {
+      "ordem": 7,
+      "arquivo": "7.png",
+      "formato": "PNG",
+      "largura_px": 1080,
+      "altura_px": 1350,
+      "tamanho_bytes": 1239989,
+      "descricao_visual": "Montagem de fotografias da fachada, telhado cerâmico e janela.",
+      "textos_principais_visiveis": ["Conjunto Japim", "Castanhal Pa", "9198582 8740"]
+    },
+    {
+      "ordem": 8,
+      "arquivo": "8.png",
+      "formato": "PNG",
+      "largura_px": 1080,
+      "altura_px": 1350,
+      "tamanho_bytes": 769775,
+      "descricao_visual": "Montagem de fotografias de banheiro e ambiente interno com piso claro.",
+      "textos_principais_visiveis": [
+        "Conjunto Japim",
+        "Castanhal Pa",
+        "9198582 8740",
+        "Bairro do Japim",
+        "Castanhal Pa",
+        "CORRESPONDENTE CAIXA AQUI"
+      ]
+    },
+    {
+      "ordem": 9,
+      "arquivo": "9.png",
+      "formato": "PNG",
+      "largura_px": 1080,
+      "altura_px": 1350,
+      "tamanho_bytes": 1283321,
+      "descricao_visual": "Montagem de fotografias de ambiente interno com revestimento marmorizado e fachada.",
+      "textos_principais_visiveis": [
+        "Imóvel á Venda",
+        "9198582 8740",
+        "Bairro do Japim",
+        "Castanhal Pa",
+        "CORRESPONDENTE CAIXA AQUI"
+      ]
+    },
+    {
+      "ordem": 10,
+      "arquivo": "10.png",
+      "formato": "PNG",
+      "largura_px": 1080,
+      "altura_px": 1350,
+      "tamanho_bytes": 643591,
+      "descricao_visual": "Peça institucional com homem sentado à mesa, logotipo superior, fundo escuro, linhas geométricas laranja e ícone de casa com chave.",
+      "textos_principais_visiveis": [
+        "MODELO IMÓVEIS INVESTIMENTOS",
+        "Imóvel certo, no lugar certo, com a pessoa certa",
+        "Com atendimento personalizado e transparência do início ao fim, ajudamos a encontrar aquele imóvel que tem tudo a ver com seu Orçamento.",
+        "CORRESPONDENTE CAIXA AQUI"
+      ]
+    }
+  ],
+  "revisao_editorial": {
+    "correcao_sugerida": {
+      "texto_original": "Imóvel á Venda",
+      "texto_corrigido": "Imóvel à venda"
+    },
+    "observacao": "A transcrição preserva o original; a correção sugerida utiliza crase."
+  }
+}

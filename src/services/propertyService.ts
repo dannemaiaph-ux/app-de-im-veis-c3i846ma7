@@ -50,6 +50,19 @@ export const propertyService = {
       const resolved = resolveImageItem(property, property.images[index])
       if (resolved) return resolved
     }
+    // Placeholder específico para chaves reservadas ou por tipo de imóvel
+    const reservedKeyQueries: Record<string, string> = {
+      'japim-fachada': 'brazilian-house-facade',
+      'japim-entrada': 'glass-door-entrance',
+      'japim-bancada': 'marble-countertop-kitchen',
+      'japim-integrado': 'open-living-room',
+      'japim-area-externa': 'patio-terrace-house',
+    }
+    const key = property.images?.[index]
+    if (key && reservedKeyQueries[key]) {
+      return `https://img.usecurling.com/p/800/600?q=${reservedKeyQueries[key]}&color=orange`
+    }
+
     // Fallback curated Skip CDN placeholder by type
     const queryMap: Record<string, string> = {
       casa: 'modern-house',
@@ -64,8 +77,25 @@ export const propertyService = {
   },
 
   getAllImageUrls(property: Property): string[] {
+    const reservedKeyQueries: Record<string, string> = {
+      'japim-fachada': 'brazilian-house-facade',
+      'japim-entrada': 'glass-door-entrance',
+      'japim-bancada': 'marble-countertop-kitchen',
+      'japim-integrado': 'open-living-room',
+      'japim-area-externa': 'patio-terrace-house',
+    }
+
     if (property.images && property.images.length > 0) {
-      return property.images.map((img) => resolveImageItem(property, img)).filter(Boolean)
+      return property.images
+        .map((img) => {
+          const resolved = resolveImageItem(property, img)
+          if (resolved) return resolved
+          if (reservedKeyQueries[img]) {
+            return `https://img.usecurling.com/p/800/600?q=${reservedKeyQueries[img]}&color=orange`
+          }
+          return `https://img.usecurling.com/p/800/600?q=modern-house&color=orange`
+        })
+        .filter(Boolean)
     }
     const queryMap: Record<string, string[]> = {
       casa: ['modern-house', 'house-interior', 'luxury-pool'],

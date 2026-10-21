@@ -272,6 +272,27 @@ export default function PropertyDetail() {
           </div>
 
           {/* Description */}
+          {/* Caixa Correspondent Banner if applicable */}
+          {property.description?.includes('Correspondente Caixa') && (
+            <div className="rounded-2xl border border-amber-500/30 bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-transparent p-5 shadow-xs space-y-2">
+              <div className="flex items-center gap-2">
+                <Badge className="bg-amber-500 text-white hover:bg-amber-600 font-bold text-xs uppercase tracking-wide">
+                  Correspondente Caixa Autorizado
+                </Badge>
+                <span className="text-xs text-muted-foreground">CRECI PJ J1315</span>
+              </div>
+              <h4 className="text-sm sm:text-base font-bold text-foreground">
+                Financiamento Facilitado com a Corretora MODELO
+              </h4>
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                Este imóvel conta com assessoria completa para simulação, análise e aprovação de
+                crédito imobiliário diretamente com a Caixa Econômica Federal. Atendimento
+                personalizado do início ao fim!
+              </p>
+            </div>
+          )}
+
+          {/* Description */}
           <div className="space-y-4 rounded-2xl bg-card border p-6 shadow-xs">
             <h3 className="text-xl font-bold tracking-tight">Descrição do Imóvel</h3>
             <p className="text-muted-foreground leading-relaxed whitespace-pre-line text-sm sm:text-base">
