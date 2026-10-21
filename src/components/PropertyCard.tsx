@@ -24,7 +24,9 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property }) => {
         <img
           src={imageUrl}
           alt={property.title}
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${
+            imageUrl.includes('casa-venda-n.estrela') ? 'object-left' : 'object-center'
+          }`}
           loading="lazy"
         />
         <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">

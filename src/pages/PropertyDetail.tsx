@@ -191,7 +191,11 @@ export default function PropertyDetail() {
           <img
             src={images[selectedImageIndex] || images[0]}
             alt={property.title}
-            className="w-full h-full object-cover"
+            className={`w-full h-full object-cover ${
+              (images[selectedImageIndex] || images[0])?.includes('casa-venda-n.estrela')
+                ? 'object-left'
+                : 'object-center'
+            }`}
           />
         </div>
 
@@ -208,7 +212,13 @@ export default function PropertyDetail() {
                     : 'border-transparent opacity-70 hover:opacity-100'
                 }`}
               >
-                <img src={img} alt={`Foto ${idx + 1}`} className="w-full h-full object-cover" />
+                <img
+                  src={img}
+                  alt={`Foto ${idx + 1}`}
+                  className={`w-full h-full object-cover ${
+                    img?.includes('casa-venda-n.estrela') ? 'object-left' : 'object-center'
+                  }`}
+                />
               </button>
             ))}
           </div>

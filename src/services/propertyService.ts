@@ -18,12 +18,21 @@ import japimAreaExternaImg from '@/assets/casajapim1-eb617.jpeg'
 import novoEstrelaFachadaImg from '@/assets/casa-venda-n.estrela-f5278.png'
 import novoEstrelaInteriorImg from '@/assets/2-9d181.png'
 import novoEstrelaVarandaImg from '@/assets/3-be5e6.png'
+import novoEstrelaCozinhaImg from '@/assets/4-b0be2.png'
+import novoEstrelaVaranda2Img from '@/assets/5-bb0e1.png'
+import novoEstrelaTanqueImg from '@/assets/6-c78c3.png'
 
 // Mapa de imagens reais estáticas salvas no projeto
 const LOCAL_IMAGES_MAP: Record<string, string> = {
   'novo-estrela-fachada': novoEstrelaFachadaImg,
   'novo-estrela-interior': novoEstrelaInteriorImg,
   'novo-estrela-varanda': novoEstrelaVarandaImg,
+  'novo-estrela-cozinha': novoEstrelaCozinhaImg,
+  'novo-estrela-varanda-2': novoEstrelaVaranda2Img,
+  'novo-estrela-tanque': novoEstrelaTanqueImg,
+  '4-b0be2.png': novoEstrelaCozinhaImg,
+  '5-bb0e1.png': novoEstrelaVaranda2Img,
+  '6-c78c3.png': novoEstrelaTanqueImg,
   'casa-venda-n.estrela-f5278.png': novoEstrelaFachadaImg,
   '2-9d181.png': novoEstrelaInteriorImg,
   '3-be5e6.png': novoEstrelaVarandaImg,
@@ -102,6 +111,9 @@ export const propertyService = {
       'novo-estrela-fachada': 'brazilian-house-facade',
       'novo-estrela-interior': 'marble-floor-living-room',
       'novo-estrela-varanda': 'covered-porch-garage',
+      'novo-estrela-cozinha': 'modern-kitchen-counter',
+      'novo-estrela-varanda-2': 'porch-patio-house',
+      'novo-estrela-tanque': 'laundry-area-sink',
     }
     const key = property.images?.[index]
     if (key && reservedKeyQueries[key]) {
@@ -136,6 +148,9 @@ export const propertyService = {
       'novo-estrela-fachada': 'brazilian-house-facade',
       'novo-estrela-interior': 'marble-floor-living-room',
       'novo-estrela-varanda': 'covered-porch-garage',
+      'novo-estrela-cozinha': 'modern-kitchen-counter',
+      'novo-estrela-varanda-2': 'porch-patio-house',
+      'novo-estrela-tanque': 'laundry-area-sink',
     }
 
     if (property.images && property.images.length > 0) {

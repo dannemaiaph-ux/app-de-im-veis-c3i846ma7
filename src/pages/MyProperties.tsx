@@ -198,7 +198,11 @@ export default function MyProperties() {
                           <img
                             src={imageUrl}
                             alt={property.title}
-                            className="w-full h-full object-cover"
+                            className={`w-full h-full object-cover ${
+                              imageUrl.includes('casa-venda-n.estrela')
+                                ? 'object-left'
+                                : 'object-center'
+                            }`}
                           />
                         </Link>
 
