@@ -24,12 +24,21 @@ import novoEstrelaTanqueImg from '@/assets/6-c78c3.png'
 import monteCarloCapaImg from '@/assets/1-dfe79.png'
 import monteCarloPortariaImg from '@/assets/3-d7f5e.png'
 import monteCarloFichaImg from '@/assets/5-fbe72.png'
+import monteCarloCarWashImg from '@/assets/6-cf599.png'
+import monteCarloBarMolhadoImg from '@/assets/7-13d48.png'
+import monteCarloAquaPlayImg from '@/assets/8-7a7d2.png'
 
 // Mapa de imagens reais estáticas salvas no projeto
 const LOCAL_IMAGES_MAP: Record<string, string> = {
   'monte-carlo-capa': monteCarloCapaImg,
   'monte-carlo-portaria': monteCarloPortariaImg,
   'monte-carlo-ficha': monteCarloFichaImg,
+  'monte-carlo-carwash': monteCarloCarWashImg,
+  'monte-carlo-barmolhado': monteCarloBarMolhadoImg,
+  'monte-carlo-aquaplay': monteCarloAquaPlayImg,
+  '6-cf599.png': monteCarloCarWashImg,
+  '7-13d48.png': monteCarloBarMolhadoImg,
+  '8-7a7d2.png': monteCarloAquaPlayImg,
   '1-dfe79.png': monteCarloCapaImg,
   '3-d7f5e.png': monteCarloPortariaImg,
   '5-fbe72.png': monteCarloFichaImg,
@@ -126,6 +135,9 @@ export const propertyService = {
       'monte-carlo-capa': 'luxury-resort-swimming-pool',
       'monte-carlo-portaria': 'gated-community-entrance-resort',
       'monte-carlo-ficha': 'modern-luxury-triplex-house',
+      'monte-carlo-carwash': 'car-wash-garage-modern',
+      'monte-carlo-barmolhado': 'pool-wet-bar-resort',
+      'monte-carlo-aquaplay': 'kids-aqua-park-playground',
     }
     const key = property.images?.[index]
     if (key && reservedKeyQueries[key]) {
@@ -166,6 +178,9 @@ export const propertyService = {
       'monte-carlo-capa': 'luxury-resort-swimming-pool',
       'monte-carlo-portaria': 'gated-community-entrance-resort',
       'monte-carlo-ficha': 'modern-luxury-triplex-house',
+      'monte-carlo-carwash': 'car-wash-garage-modern',
+      'monte-carlo-barmolhado': 'pool-wet-bar-resort',
+      'monte-carlo-aquaplay': 'kids-aqua-park-playground',
     }
 
     if (property.images && property.images.length > 0) {
