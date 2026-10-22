@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import logoModelo from '@/assets/modeloimoveisinvestimento-logotrans-3dfd9.png'
+import iconeModelo from '@/assets/1254x1254px-icone-844e5.jpg'
 import { useAuth } from '@/context/AuthContext'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -55,11 +55,11 @@ export default function Login() {
     <div className="container max-w-md mx-auto px-4 py-16">
       <Card className="border shadow-md">
         <CardHeader className="space-y-1 text-center">
-          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white p-2 border border-slate-200/80 shadow-md mx-auto mb-2">
+          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#072430] p-1.5 border border-cyan-500/40 shadow-lg mx-auto mb-2 ring-1 ring-cyan-400/20">
             <img
-              src={logoModelo}
-              alt="Logo Corretora MODELO"
-              className="h-full w-full object-contain select-none"
+              src={iconeModelo}
+              alt="Ícone Corretora MODELO"
+              className="h-full w-full object-contain select-none rounded-xl"
             />
           </div>
           <CardTitle className="text-2xl font-bold tracking-tight">

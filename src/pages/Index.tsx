@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useMemo } from 'react'
 import { useSearchParams, Link } from 'react-router-dom'
+import iconeModelo from '@/assets/1254x1254px-icone-844e5.jpg'
 import { Property, PropertyFilterOptions } from '@/types/property'
 import { propertyService } from '@/services/propertyService'
 import { PropertyCard } from '@/components/PropertyCard'
@@ -67,8 +68,12 @@ export default function Index() {
       {/* Hero Section */}
       <section className="relative bg-gradient-to-b from-primary/10 via-primary/5 to-background pt-12 pb-16 px-4 sm:px-6">
         <div className="container max-w-7xl mx-auto text-center space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-500/10 text-cyan-800 dark:text-cyan-300 border border-cyan-500/20 text-xs font-semibold tracking-wide uppercase">
-            <Sparkles className="h-3.5 w-3.5 text-cyan-600 dark:text-cyan-400" />
+          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-cyan-500/10 text-cyan-800 dark:text-cyan-300 border border-cyan-500/20 text-xs font-semibold tracking-wide uppercase shadow-xs">
+            <img
+              src={iconeModelo}
+              alt="Ícone Corretora MODELO"
+              className="h-4 w-4 rounded-xs object-contain"
+            />
             Corretora MODELO — Imóveis e Investimentos
           </div>
 

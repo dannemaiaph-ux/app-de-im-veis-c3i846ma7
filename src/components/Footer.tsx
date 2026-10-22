@@ -1,6 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import logoModelo from '@/assets/modeloimoveisinvestimento-logotrans-3dfd9.png'
+import iconeModelo from '@/assets/1254x1254px-icone-844e5.jpg'
 import {
   Phone,
   MessageCircle,
@@ -53,11 +53,11 @@ export const Footer: React.FC = () => {
           {/* Coluna 1: Empresa & Institucional */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white p-1.5 shadow-md border border-slate-200/80 shrink-0">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#072430] p-1 shadow-md border border-cyan-500/50 shrink-0 overflow-hidden ring-1 ring-cyan-400/20">
                 <img
-                  src={logoModelo}
-                  alt="Logo Corretora MODELO"
-                  className="h-full w-full object-contain select-none"
+                  src={iconeModelo}
+                  alt="Ícone Corretora MODELO"
+                  className="h-full w-full object-contain select-none rounded-lg"
                 />
               </div>
               <div className="flex flex-col">
@@ -65,7 +65,7 @@ export const Footer: React.FC = () => {
                   Corretora <span className="text-cyan-400 font-black">MODELO</span>
                 </span>
                 <span className="text-[10px] text-cyan-300 font-bold uppercase tracking-wider">
-                  Imóveis & Investimentos
+                  Imóveis &amp; Investimentos
                 </span>
               </div>
             </div>

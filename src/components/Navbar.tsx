@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
-import logoModelo from '@/assets/modeloimoveisinvestimento-logotrans-3dfd9.png'
+import iconeModelo from '@/assets/1254x1254px-icone-844e5.jpg'
 import { useAuth } from '@/context/AuthContext'
 import { Button } from '@/components/ui/button'
 import {
@@ -54,15 +54,15 @@ export const Navbar: React.FC = () => {
         {/* Brand / Logo */}
         <Link
           to="/"
-          className="flex items-center gap-2.5 sm:gap-3 group transition-opacity hover:opacity-95"
+          className="flex items-center gap-2.5 sm:gap-3.5 group transition-opacity hover:opacity-95"
           aria-label="Ir para página inicial da Corretora MODELO"
         >
-          {/* Logo container: fundo branco/off-white com sombra sutil para garantir contraste perfeito */}
-          <div className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-white p-1.5 shadow-sm border border-slate-200/80 shrink-0 group-hover:shadow transition-shadow">
+          {/* Ícone oficial otimizado: medalhão arredondado com borda sutil e fundo contrastante para perfeita nitidez do escudo e detalhe ciano */}
+          <div className="relative flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-[#072430] p-1 shadow-md border border-cyan-500/40 shrink-0 overflow-hidden group-hover:border-cyan-400 group-hover:shadow-cyan-950/30 transition-all ring-1 ring-white/10">
             <img
-              src={logoModelo}
-              alt="Logo Corretora MODELO"
-              className="h-full w-full object-contain select-none"
+              src={iconeModelo}
+              alt="Ícone Corretora MODELO"
+              className="h-full w-full object-contain select-none rounded-lg"
               loading="eager"
             />
           </div>
@@ -71,7 +71,7 @@ export const Navbar: React.FC = () => {
               Corretora <span className="text-primary font-black">MODELO</span>
             </span>
             <span className="text-[10px] sm:text-[11px] text-cyan-600 dark:text-cyan-400 font-bold uppercase tracking-wider">
-              Imóveis & Investimentos
+              Imóveis &amp; Investimentos
             </span>
           </div>
         </Link>
@@ -225,19 +225,19 @@ export const Navbar: React.FC = () => {
         <div className="md:hidden border-b bg-background px-4 pt-3 pb-6 space-y-3 animate-in slide-in-from-top-2 duration-200">
           {/* Brand highlight inside mobile menu */}
           <div className="flex items-center gap-3 pb-3 border-b border-border/60">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white p-1.5 shadow-xs border border-slate-200/80 shrink-0">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#072430] p-1 shadow-sm border border-cyan-500/40 shrink-0 overflow-hidden ring-1 ring-white/10">
               <img
-                src={logoModelo}
-                alt="Logo Corretora MODELO"
-                className="h-full w-full object-contain"
+                src={iconeModelo}
+                alt="Ícone Corretora MODELO"
+                className="h-full w-full object-contain rounded-lg"
               />
             </div>
             <div className="flex flex-col">
               <span className="font-extrabold text-sm leading-tight text-foreground">
                 Corretora <span className="text-primary font-black">MODELO</span>
               </span>
-              <span className="text-[10px] text-cyan-600 font-bold uppercase tracking-wider">
-                Castanhal • Belém • Pará
+              <span className="text-[10px] text-cyan-600 dark:text-cyan-400 font-bold uppercase tracking-wider">
+                Imóveis &amp; Investimentos
               </span>
             </div>
           </div>

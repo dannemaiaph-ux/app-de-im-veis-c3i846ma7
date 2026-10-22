@@ -21,6 +21,7 @@ import {
   Check,
   ChevronDown,
 } from 'lucide-react'
+import iconeModelo from '@/assets/1254x1254px-icone-844e5.jpg'
 import { Button } from '@/components/ui/button'
 import douglasPhoto from '@/assets/corretor-douglas-e9558.jpeg'
 import herminioPhoto from '@/assets/herminio-cc331.jpeg'
@@ -219,8 +220,12 @@ export const About: React.FC = () => {
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-cyan-500/10 blur-3xl pointer-events-none rounded-full" />
 
         <div className="container max-w-5xl mx-auto px-4 sm:px-6 text-center space-y-8 relative z-10">
-          <div className="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-xs sm:text-sm font-semibold tracking-wide">
-            <Sparkles className="h-4 w-4 text-cyan-400 shrink-0" />
+          <div className="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-xs sm:text-sm font-semibold tracking-wide shadow-xs">
+            <img
+              src={iconeModelo}
+              alt="Ícone Corretora MODELO"
+              className="h-4 w-4 rounded-xs object-contain"
+            />
             <span>Corretora MODELO | Imóveis e Investimentos</span>
             <span className="hidden sm:inline text-cyan-500">•</span>
             <span className="px-2 py-0.5 rounded-full bg-cyan-400/20 text-cyan-200 text-xs font-bold">
