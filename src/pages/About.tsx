@@ -23,9 +23,9 @@ import {
 } from 'lucide-react'
 import iconeModelo from '@/assets/1254x1254px-icone-844e5.jpg'
 import { Button } from '@/components/ui/button'
-import douglasPhoto from '@/assets/corretor-douglas-e9558.jpeg'
+import douglasPhoto from '@/assets/corretor-douglas-4e609.png'
 import herminioPhoto from '@/assets/herminio-cc331.jpeg'
-import monalisaPhoto from '@/assets/monalisa-61c25.jpeg'
+import monalisaPhoto from '@/assets/monalisaperfil-5b503.jpeg'
 import ocivaldoPhoto from '@/assets/lima-6bcc7.jpeg'
 import {
   Accordion,
@@ -65,8 +65,8 @@ const TEAM_MEMBERS: TeamMember[] = [
     role: 'Corretor Parceiro',
     experience: 'Especialista em empreendimentos residenciais',
     photo: douglasPhoto,
-    photoPosition: 'object-[center_15%]',
-    photoScale: 'scale-110',
+    photoPosition: 'object-[center_20%]',
+    photoScale: '',
     whatsapp: '5591988068000',
   },
   {
@@ -75,7 +75,8 @@ const TEAM_MEMBERS: TeamMember[] = [
     role: 'Corretora Parceira',
     experience: 'Consultoria personalizada e atendimento exclusivo',
     photo: monalisaPhoto,
-    photoPosition: 'object-center',
+    photoPosition: 'object-[center_20%]',
+    photoScale: '',
     whatsapp: '5591988068000',
   },
   {
