@@ -76,7 +76,7 @@ export const PropertyFilters: React.FC<PropertyFiltersProps> = ({
           <MapPin className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
             type="text"
-            placeholder="Cidade (ex: São Paulo, Santos)"
+            placeholder="Cidade (ex: Castanhal, Belém)"
             value={filters.city || ''}
             onChange={(e) => onChange({ ...filters, city: e.target.value })}
             className="pl-10 h-11 bg-background"

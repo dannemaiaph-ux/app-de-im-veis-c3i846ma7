@@ -68,7 +68,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     photo: douglasPhoto,
     photoPosition: 'object-[center_20%]',
     photoScale: '',
-    whatsapp: '5591988068000',
+    whatsapp: '5591987042882',
   },
   {
     name: 'Monaliza Araújo',
@@ -78,7 +78,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     photo: monalisaPhoto,
     photoPosition: 'object-[center_20%]',
     photoScale: '',
-    whatsapp: '5591988068000',
+    whatsapp: '5591996198599',
   },
   {
     name: 'Herminio Pontes',
@@ -87,7 +87,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     experience: 'Focado em investimentos e oportunidades comerciais',
     photo: herminioPhoto,
     photoPosition: 'object-top',
-    whatsapp: '5591988068000',
+    whatsapp: '5591988727131',
   },
 ]
 

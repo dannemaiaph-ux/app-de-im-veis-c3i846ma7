@@ -109,11 +109,11 @@ export const Footer: React.FC = () => {
                   <Facebook className="h-4 w-4" />
                 </a>
                 <a
-                  href="https://www.corretoramodelo.com"
+                  href="https://modelocorretora.com"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="h-8 w-8 rounded-lg bg-slate-900 hover:bg-cyan-950 border border-slate-800 hover:border-cyan-700 flex items-center justify-center text-slate-400 hover:text-cyan-300 transition-colors"
-                  aria-label="Website da Corretora MODELO"
+                  aria-label="Site institucional da Corretora MODELO"
                 >
                   <Globe className="h-4 w-4" />
                 </a>

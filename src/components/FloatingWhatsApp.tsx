@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { MessageCircle, X } from 'lucide-react'
+import { trackEvent } from '@/lib/tracking'
 
 interface FloatingWhatsAppProps {
   phoneNumber?: string
@@ -58,6 +59,7 @@ export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackEvent('Contact', { method: 'whatsapp', source: 'botao_flutuante' })}
             className="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs shadow-md transition-colors"
           >
             <MessageCircle className="h-4 w-4" />
