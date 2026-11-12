@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-12T20:03:02.658Z",
+  "generatedAt": "2026-11-12T20:06:39.283Z",
   "collections": [
     {
       "name": "users",
@@ -29,14 +29,19 @@
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": ["onCreate"]
+          "autodateTriggers": [
+            "onCreate"
+          ]
         },
         {
           "name": "updated",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": ["onCreate", "onUpdate"]
+          "autodateTriggers": [
+            "onCreate",
+            "onUpdate"
+          ]
         }
       ],
       "indexes": [
@@ -72,7 +77,14 @@
           "type": "select",
           "required": true,
           "system": false,
-          "selectValues": ["casa", "apartamento", "terreno", "comercial", "cobertura", "chacara"]
+          "selectValues": [
+            "casa",
+            "apartamento",
+            "terreno",
+            "comercial",
+            "cobertura",
+            "chacara"
+          ]
         },
         {
           "name": "price",
@@ -146,28 +158,41 @@
           "type": "select",
           "required": true,
           "system": false,
-          "selectValues": ["disponivel", "negociando", "vendido", "em_analise"]
+          "selectValues": [
+            "disponivel",
+            "negociando",
+            "vendido",
+            "em_analise"
+          ]
         },
         {
           "name": "created",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": ["onCreate"]
+          "autodateTriggers": [
+            "onCreate"
+          ]
         },
         {
           "name": "updated",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": ["onCreate", "onUpdate"]
+          "autodateTriggers": [
+            "onCreate",
+            "onUpdate"
+          ]
         },
         {
           "name": "purpose",
           "type": "select",
           "required": false,
           "system": false,
-          "selectValues": ["venda", "aluguel"]
+          "selectValues": [
+            "venda",
+            "aluguel"
+          ]
         },
         {
           "name": "is_caixa_partner",
@@ -256,14 +281,19 @@
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": ["onCreate"]
+          "autodateTriggers": [
+            "onCreate"
+          ]
         },
         {
           "name": "updated",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": ["onCreate", "onUpdate"]
+          "autodateTriggers": [
+            "onCreate",
+            "onUpdate"
+          ]
         },
         {
           "name": "is_read",
