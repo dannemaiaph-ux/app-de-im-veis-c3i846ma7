@@ -160,7 +160,11 @@ export default function PropertyForm() {
       formData.append('state', state.trim().toUpperCase())
       formData.append('neighborhood', neighborhood.trim())
       formData.append('address', address.trim())
-      formData.append('status', status)
+      // Moderação: anúncio de terceiros entra como "em_analise" e só aparece
+      // no site depois que a corretora aprovar. A conta da corretora publica direto.
+      const CORRETORA_ACCOUNT_ID = 'cxaeubjpfkf7zsr'
+      const publishedStatus = !isEditing && user.id !== CORRETORA_ACCOUNT_ID ? 'em_analise' : status
+      formData.append('status', publishedStatus)
 
       if (bedrooms) formData.append('bedrooms', String(Number(bedrooms)))
       if (bathrooms) formData.append('bathrooms', String(Number(bathrooms)))

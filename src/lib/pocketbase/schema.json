@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-12T19:57:43.586Z",
+  "generatedAt": "2026-11-12T20:00:06.633Z",
   "collections": [
     {
       "name": "users",
@@ -161,7 +161,8 @@
           "selectValues": [
             "disponivel",
             "negociando",
-            "vendido"
+            "vendido",
+            "em_analise"
           ]
         },
         {

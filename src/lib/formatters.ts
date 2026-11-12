@@ -36,6 +36,11 @@ export const PROPERTY_STATUS = [
     color: 'bg-amber-100 text-amber-800 border-amber-200',
   },
   { value: 'vendido', label: 'Vendido', color: 'bg-zinc-100 text-zinc-700 border-zinc-200' },
+  {
+    value: 'em_analise',
+    label: 'Em Análise',
+    color: 'bg-sky-100 text-sky-800 border-sky-200',
+  },
 ] as const
 
 export function getStatusBadge(status: string) {
