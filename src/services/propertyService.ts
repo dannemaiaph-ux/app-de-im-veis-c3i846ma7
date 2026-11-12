@@ -231,6 +231,10 @@ export const propertyService = {
       filterClauses.push(`status = "${filters.status}"`)
     }
 
+    // Imóveis marcados como ocultos (sem foto real ou informação incompleta)
+    // não aparecem na listagem pública.
+    filterClauses.push('(oculto != true)')
+
     if (filters?.city && filters.city.trim() !== '') {
       filterClauses.push(`city ~ "${filters.city.trim()}"`)
     }

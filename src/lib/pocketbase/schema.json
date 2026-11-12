@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-22T14:01:35.852Z",
+  "generatedAt": "2026-11-12T19:57:43.586Z",
   "collections": [
     {
       "name": "users",
@@ -29,14 +29,19 @@
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": ["onCreate"]
+          "autodateTriggers": [
+            "onCreate"
+          ]
         },
         {
           "name": "updated",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": ["onCreate", "onUpdate"]
+          "autodateTriggers": [
+            "onCreate",
+            "onUpdate"
+          ]
         }
       ],
       "indexes": [
@@ -72,7 +77,14 @@
           "type": "select",
           "required": true,
           "system": false,
-          "selectValues": ["casa", "apartamento", "terreno", "comercial", "cobertura", "chacara"]
+          "selectValues": [
+            "casa",
+            "apartamento",
+            "terreno",
+            "comercial",
+            "cobertura",
+            "chacara"
+          ]
         },
         {
           "name": "price",
@@ -146,28 +158,40 @@
           "type": "select",
           "required": true,
           "system": false,
-          "selectValues": ["disponivel", "negociando", "vendido"]
+          "selectValues": [
+            "disponivel",
+            "negociando",
+            "vendido"
+          ]
         },
         {
           "name": "created",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": ["onCreate"]
+          "autodateTriggers": [
+            "onCreate"
+          ]
         },
         {
           "name": "updated",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": ["onCreate", "onUpdate"]
+          "autodateTriggers": [
+            "onCreate",
+            "onUpdate"
+          ]
         },
         {
           "name": "purpose",
           "type": "select",
           "required": false,
           "system": false,
-          "selectValues": ["venda", "aluguel"]
+          "selectValues": [
+            "venda",
+            "aluguel"
+          ]
         },
         {
           "name": "is_caixa_partner",
@@ -177,6 +201,12 @@
         },
         {
           "name": "destaque",
+          "type": "bool",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "oculto",
           "type": "bool",
           "required": false,
           "system": false
@@ -191,7 +221,8 @@
         "CREATE INDEX idx_prop_created ON properties (created DESC)",
         "CREATE INDEX `idx_prop_purpose` ON `properties` (purpose)",
         "CREATE INDEX `idx_prop_caixa` ON `properties` (is_caixa_partner)",
-        "CREATE INDEX `idx_prop_destaque` ON `properties` (destaque)"
+        "CREATE INDEX `idx_prop_destaque` ON `properties` (destaque)",
+        "CREATE INDEX `idx_prop_oculto` ON `properties` (oculto)"
       ]
     },
     {
@@ -249,14 +280,19 @@
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": ["onCreate"]
+          "autodateTriggers": [
+            "onCreate"
+          ]
         },
         {
           "name": "updated",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": ["onCreate", "onUpdate"]
+          "autodateTriggers": [
+            "onCreate",
+            "onUpdate"
+          ]
         },
         {
           "name": "is_read",
