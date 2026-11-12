@@ -72,7 +72,7 @@ const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     name: 'Monaliza Araújo',
-    creci: 'CRECI 19445',
+    creci: 'CRECI 9845',
     role: 'Corretora Parceira',
     experience: 'Consultoria personalizada e atendimento exclusivo',
     photo: monalisaPhoto,

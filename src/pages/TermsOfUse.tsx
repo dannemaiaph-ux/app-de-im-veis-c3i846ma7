@@ -153,8 +153,8 @@ export default function TermsOfUse() {
 
       <div className="border-t pt-6 text-xs text-muted-foreground">
         <p>
-          MODELO IMÓVEIS E INVESTIMENTOS LTDA — Corretora MODELO. Responsável técnica: Ocivaldo
-          Lima, CRECI 3167. CRECI PJ J1315.
+          MODELO IMÓVEIS E INVESTIMENTOS LTDA — CNPJ 03.797.549/0001-47. Corretora MODELO.
+          Responsável técnico: Ocivaldo Lima, CRECI 3167. CRECI PJ J1315.
         </p>
       </div>
     </div>

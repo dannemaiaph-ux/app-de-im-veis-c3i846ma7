@@ -275,18 +275,21 @@ export const Footer: React.FC = () => {
 
         {/* Bottom Bar */}
         <div className="mt-10 pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
-          <p>
-            © {currentYear} Corretora MODELO (
-            <a
-              href="https://www.corretoramodelo.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-cyan-400 hover:underline font-medium"
-            >
-              www.corretoramodelo.com
-            </a>
-            ) — Todos os direitos reservados.
-          </p>
+          <div className="space-y-1">
+            <p>© {currentYear} MODELO IMÓVEIS E INVESTIMENTOS LTDA — CNPJ 03.797.549/0001-47</p>
+            <p className="text-[11px] text-slate-500">
+              Corretora MODELO (
+              <a
+                href="https://www.corretoramodelo.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-cyan-400 hover:underline font-medium"
+              >
+                www.corretoramodelo.com
+              </a>
+              ) — Todos os direitos reservados.
+            </p>
+          </div>
           <div className="flex items-center gap-3 text-[11px] text-slate-400">
             <Link to="/politica-de-privacidade" className="hover:text-cyan-300 transition-colors">
               Política de Privacidade
