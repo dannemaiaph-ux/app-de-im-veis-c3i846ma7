@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import iconeModelo from '@/assets/1254x1254px-icone-844e5.jpg'
 import { useAuth } from '@/context/AuthContext'
+import { Seo } from '@/components/Seo'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -62,6 +63,11 @@ export default function Register() {
 
   return (
     <div className="container max-w-md mx-auto px-4 py-16">
+      <Seo
+        title="Criar conta | Corretora MODELO"
+        description="Cadastre-se gratuitamente na plataforma da Corretora MODELO para anunciar seu imóvel ou receber oportunidades em Castanhal, Belém e região."
+        path="/cadastro"
+      />
       <Card className="border shadow-md">
         <CardHeader className="space-y-1 text-center">
           <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#072430] p-1.5 border border-cyan-500/40 shadow-lg mx-auto mb-2 ring-1 ring-cyan-400/20">

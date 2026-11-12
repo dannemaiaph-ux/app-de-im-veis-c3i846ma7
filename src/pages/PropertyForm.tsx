@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react'
 import { useNavigate, useParams, Link } from 'react-router-dom'
 import { useAuth } from '@/context/AuthContext'
 import { propertyService } from '@/services/propertyService'
+import { Seo } from '@/components/Seo'
+import { trackEvent } from '@/lib/tracking'
 import { PropertyType, PropertyStatus, Property } from '@/types/property'
 import { PROPERTY_TYPES, PROPERTY_STATUS } from '@/lib/formatters'
 import { Button } from '@/components/ui/button'
@@ -174,6 +176,11 @@ export default function PropertyForm() {
         formData.append('images', file)
       }
 
+      trackEvent('Lead', {
+        content_name: isEditing ? 'Edição de anúncio' : 'Novo anúncio publicado',
+        content_type: 'property',
+      })
+
       let resultProperty: Property
       if (isEditing && id) {
         resultProperty = await propertyService.update(id, formData)
@@ -203,6 +210,17 @@ export default function PropertyForm() {
 
   return (
     <div className="container max-w-3xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+      <Seo
+        title={
+          isEditing ? 'Editar anúncio | Corretora MODELO' : 'Anunciar imóvel | Corretora MODELO'
+        }
+        description={
+          isEditing
+            ? 'Edite as informações e fotos do seu anúncio na plataforma da Corretora MODELO.'
+            : 'Publique seu imóvel gratuitamente na plataforma da Corretora MODELO e receba contatos de compradores em Castanhal, Belém e região.'
+        }
+        path={isEditing ? `/imovel/${id}/editar` : '/anunciar'}
+      />
       <Button
         variant="ghost"
         size="sm"

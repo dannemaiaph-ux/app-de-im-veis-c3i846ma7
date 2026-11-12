@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '@/context/AuthContext'
+import { Seo } from '@/components/Seo'
 import { Message } from '@/types/property'
 import { messageService } from '@/services/messageService'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
@@ -50,6 +51,11 @@ export default function Messages() {
 
   return (
     <div className="container max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+      <Seo
+        title="Mensagens | Corretora MODELO"
+        description="Acompanhe as mensagens trocadas sobre imóveis anunciados na Corretora MODELO."
+        path="/mensagens"
+      />
       <div className="border-b pb-6">
         <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">Minhas Mensagens</h1>
         <p className="text-sm text-muted-foreground mt-1">

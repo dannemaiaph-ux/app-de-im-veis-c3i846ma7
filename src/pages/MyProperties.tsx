@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '@/context/AuthContext'
+import { Seo } from '@/components/Seo'
 import { Property, Message } from '@/types/property'
 import { propertyService } from '@/services/propertyService'
 import { messageService } from '@/services/messageService'
@@ -107,6 +108,11 @@ export default function MyProperties() {
 
   return (
     <div className="container max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+      <Seo
+        title="Meus anúncios | Corretora MODELO"
+        description="Painel do anunciante da Corretora MODELO: gerencie seus imóveis publicados e as mensagens recebidas."
+        path="/meus-anuncios"
+      />
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b pb-6">
         <div>
