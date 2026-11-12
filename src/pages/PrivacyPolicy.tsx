@@ -8,7 +8,7 @@ const CONTROLLER = {
   name: 'MODELO IMÓVEIS E INVESTIMENTOS LTDA',
   cnpj: 'CNPJ 03.797.549/0001-47',
   address: 'Travessa Primeiro de Maio, 1975 — Centro, Castanhal/PA, CEP 68743-040',
-  email: 'contato@corretoramodelo.com',
+  email: 'dannemaiaph@gmail.com',
   phone: '5591988068000',
 }
 

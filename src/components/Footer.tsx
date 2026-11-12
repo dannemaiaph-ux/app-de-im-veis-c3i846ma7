@@ -300,7 +300,7 @@ export const Footer: React.FC = () => {
             </Link>
             <span>•</span>
             <a
-              href="mailto:contato@corretoramodelo.com?subject=Direitos%20LGPD"
+              href="mailto:dannemaiaph@gmail.com?subject=Direitos%20LGPD"
               className="hover:text-cyan-300 transition-colors"
             >
               Direitos LGPD
