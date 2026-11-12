@@ -5,6 +5,8 @@ import { propertyService } from '@/services/propertyService'
 import { useAuth } from '@/context/AuthContext'
 import { formatCurrency, formatArea, getTypeLabel, getStatusBadge } from '@/lib/formatters'
 import { InterestModal } from '@/components/InterestModal'
+import { Seo } from '@/components/Seo'
+import { trackEvent } from '@/lib/tracking'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
@@ -45,6 +47,13 @@ export default function PropertyDetail() {
         setError(null)
         const data = await propertyService.getById(id)
         setProperty(data)
+        trackEvent('ViewContent', {
+          content_ids: [data.id],
+          content_name: data.title,
+          content_type: 'property',
+          value: data.price || undefined,
+          currency: 'BRL',
+        })
       } catch (err: any) {
         console.error('Error fetching property:', err)
         setError('Imóvel não encontrado ou anúncio removido.')
@@ -111,6 +120,12 @@ export default function PropertyDetail() {
 
   return (
     <div className="container max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+      <Seo
+        title={`${property.title} | Corretora MODELO`}
+        description={`${property.title} em ${property.neighborhood ? property.neighborhood + ', ' : ''}${property.city} - ${property.state}. ${formatCurrency(property.price)}. ${getTypeLabel(property.type)} com ${property.bedrooms || 0} quarto(s), ${property.area || 0} m². Fale com a Corretora MODELO.`}
+        path={`/imovel/${property.id}`}
+        image={images[0]}
+      />
       {/* Top Breadcrumb & Actions */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <Button

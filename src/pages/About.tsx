@@ -23,6 +23,7 @@ import {
 } from 'lucide-react'
 import iconeModelo from '@/assets/1254x1254px-icone-844e5.jpg'
 import { Button } from '@/components/ui/button'
+import { trackEvent } from '@/lib/tracking'
 import douglasPhoto from '@/assets/corretor-douglas-4e609.png'
 import herminioPhoto from '@/assets/herminio-cc331.jpeg'
 import monalisaPhoto from '@/assets/monalisaperfil-5b503.jpeg'
@@ -206,6 +207,12 @@ export const About: React.FC = () => {
 
   const handleSubmitLead = (e: React.FormEvent) => {
     e.preventDefault()
+    trackEvent('Lead', {
+      content_name: 'Formulário de consultoria',
+      objective: leadForm.objective || 'nao_informado',
+      city: leadForm.city || 'nao_informado',
+      budget: leadForm.budget || 'nao_informado',
+    })
     // Redireciona para o WhatsApp com os dados preenchidos
     const msg = `Olá! Gostaria de uma consultoria personalizada da Corretora MODELO:\n- Nome: ${leadForm.name}\n- Objetivo: ${leadForm.objective || 'Morar/Investir'}\n- Cidade: ${leadForm.city || 'Belém/Castanhal'}\n- Faixa de orçamento: ${leadForm.budget || 'A definir'}\n- E-mail: ${leadForm.email}\n- WhatsApp: ${leadForm.phone}`
     const url = `https://wa.me/5591988068000?text=${encodeURIComponent(msg)}`

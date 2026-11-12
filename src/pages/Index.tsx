@@ -8,6 +8,8 @@ import { PropertyFilters } from '@/components/PropertyFilters'
 import { Button } from '@/components/ui/button'
 import { Building2, PlusCircle, Sparkles, AlertCircle, Home, CheckCircle2 } from 'lucide-react'
 import { Skeleton } from '@/components/ui/skeleton'
+import { trackEvent } from '@/lib/tracking'
+import { Seo } from '@/components/Seo'
 
 export default function Index() {
   const [searchParams, setSearchParams] = useSearchParams()
@@ -49,6 +51,12 @@ export default function Index() {
   }, [filters])
 
   const handleFilterChange = (newFilters: PropertyFilterOptions) => {
+    if (newFilters.type && newFilters.type !== 'todos') {
+      trackEvent('Search', { search_type: 'tipo_imovel', search_term: newFilters.type })
+    }
+    if (newFilters.city) {
+      trackEvent('Search', { search_type: 'cidade', search_term: newFilters.city })
+    }
     const params = new URLSearchParams()
     if (newFilters.search) params.set('search', newFilters.search)
     if (newFilters.type && newFilters.type !== 'todos') params.set('type', newFilters.type)
@@ -65,6 +73,11 @@ export default function Index() {
 
   return (
     <div className="space-y-10 pb-16">
+      <Seo
+        title="Imóveis à venda em Castanhal e Belém | Corretora MODELO"
+        description="Casas, apartamentos, terrenos e salas comerciais à venda em Castanhal, Belém e região do Pará. Financiamento Caixa, curadoria e assessoria completa com a Corretora MODELO."
+        path="/"
+      />
       {/* Hero Section */}
       <section className="relative bg-gradient-to-b from-primary/10 via-primary/5 to-background pt-12 pb-16 px-4 sm:px-6">
         <div className="container max-w-7xl mx-auto text-center space-y-6">

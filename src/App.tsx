@@ -14,6 +14,8 @@ import MyProperties from './pages/MyProperties'
 import Messages from './pages/Messages'
 import Login from './pages/Login'
 import Register from './pages/Register'
+import PrivacyPolicy from './pages/PrivacyPolicy'
+import TermsOfUse from './pages/TermsOfUse'
 import NotFound from './pages/NotFound'
 
 const App = () => (
@@ -61,6 +63,8 @@ const App = () => (
             />
             <Route path="/login" element={<Login />} />
             <Route path="/cadastro" element={<Register />} />
+            <Route path="/politica-de-privacidade" element={<PrivacyPolicy />} />
+            <Route path="/termos-de-uso" element={<TermsOfUse />} />
           </Route>
           <Route path="*" element={<NotFound />} />
         </Routes>

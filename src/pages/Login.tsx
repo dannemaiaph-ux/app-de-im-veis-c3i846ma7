@@ -46,11 +46,6 @@ export default function Login() {
     }
   }
 
-  const handleFillCorretora = () => {
-    setEmail('dannemaiaph@gmail.com')
-    setPassword('Skip@Pass')
-  }
-
   return (
     <div className="container max-w-md mx-auto px-4 py-16">
       <Card className="border shadow-md">
@@ -114,16 +109,9 @@ export default function Login() {
             </Button>
           </form>
 
-          {/* Acesso rápido discreto da conta da corretora vinculada aos anúncios reais */}
-          <div className="pt-3 border-t text-xs text-muted-foreground text-center">
-            <button
-              type="button"
-              onClick={handleFillCorretora}
-              className="text-muted-foreground hover:text-foreground text-[11px] underline underline-offset-2 transition-colors"
-            >
-              Preencher credenciais da Corretora MODELO (demonstração)
-            </button>
-          </div>
+          <p className="pt-3 border-t text-[11px] text-muted-foreground text-center leading-relaxed">
+            Problemas para entrar? Fale com a equipe pelo WhatsApp (91) 98806-8000.
+          </p>
         </CardContent>
 
         <CardFooter className="flex flex-col space-y-2 text-center text-sm border-t pt-4">

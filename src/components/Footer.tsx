@@ -91,7 +91,7 @@ export const Footer: React.FC = () => {
               </span>
               <div className="flex items-center gap-2 pt-1">
                 <a
-                  href="https://instagram.com"
+                  href="https://www.instagram.com/corretoramodelo/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="h-8 w-8 rounded-lg bg-slate-900 hover:bg-cyan-950 border border-slate-800 hover:border-cyan-700 flex items-center justify-center text-slate-400 hover:text-cyan-300 transition-colors"
@@ -100,7 +100,7 @@ export const Footer: React.FC = () => {
                   <Instagram className="h-4 w-4" />
                 </a>
                 <a
-                  href="https://facebook.com"
+                  href="https://www.facebook.com/Corretoramodelocastanhal"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="h-8 w-8 rounded-lg bg-slate-900 hover:bg-cyan-950 border border-slate-800 hover:border-cyan-700 flex items-center justify-center text-slate-400 hover:text-cyan-300 transition-colors"
@@ -287,12 +287,21 @@ export const Footer: React.FC = () => {
             </a>
             ) — Todos os direitos reservados.
           </p>
-          <div className="flex items-center gap-4 text-[11px] text-slate-400">
-            <span>Política de Privacidade</span>
+          <div className="flex items-center gap-3 text-[11px] text-slate-400">
+            <Link to="/politica-de-privacidade" className="hover:text-cyan-300 transition-colors">
+              Política de Privacidade
+            </Link>
             <span>•</span>
-            <span>Termos de Uso</span>
+            <Link to="/termos-de-uso" className="hover:text-cyan-300 transition-colors">
+              Termos de Uso
+            </Link>
             <span>•</span>
-            <span>LGPD Protegido</span>
+            <a
+              href="mailto:contato@corretoramodelo.com?subject=Direitos%20LGPD"
+              className="hover:text-cyan-300 transition-colors"
+            >
+              Direitos LGPD
+            </a>
           </div>
         </div>
       </div>

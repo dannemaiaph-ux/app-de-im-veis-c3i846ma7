@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { Property } from '@/types/property'
 import { useAuth } from '@/context/AuthContext'
 import { messageService } from '@/services/messageService'
+import { trackEvent } from '@/lib/tracking'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import { Input } from '@/components/ui/input'
@@ -57,6 +58,13 @@ export const InterestModal: React.FC<InterestModalProps> = ({
         content: content.trim(),
         buyerName: buyerName.trim() || undefined,
         buyerPhone: buyerPhone.trim() || undefined,
+      })
+      trackEvent('Lead', {
+        content_name: 'Interesse no imóvel',
+        content_ids: [property.id],
+        content_type: 'property',
+        value: property.price || undefined,
+        currency: 'BRL',
       })
       setSentSuccess(true)
       if (onSuccess) onSuccess()
