@@ -1,8 +1,8 @@
 import { useEffect } from 'react'
 
 const SITE_URL = 'https://www.corretoramodelo.com'
-// Arte de compartilhamento 1200x630 com a identidade da Corretora MODELO.
-const OG_IMAGE = 'https://modelocorretora.com/opengraph-image'
+// Arte de compartilhamento hospedada no próprio app (foto real de imóvel).
+const OG_IMAGE = 'https://www.corretoramodelo.com/og-image.jpeg'
 
 interface SeoProps {
   title: string
