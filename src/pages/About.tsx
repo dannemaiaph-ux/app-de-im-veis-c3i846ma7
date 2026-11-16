@@ -678,43 +678,42 @@ export const About: React.FC = () => {
         </div>
       </section>
 
-      {/* 6. HISTÓRIAS REAIS DE ESCOLHAS SEGURAS (DEPOIMENTOS) */}
+      {/* 6. GARANTIAS DA CONSULTORIA (substitui os depoimentos fictícios, que
+          não podem ser usados em tráfego pago) */}
       <section className="container max-w-7xl mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto space-y-3 mb-12">
           <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-foreground">
-            Histórias reais de escolhas seguras
+            O que está incluído na consultoria
           </h2>
           <p className="text-sm text-muted-foreground">
-            Veja o que nossos clientes dizem sobre nossa consultoria
+            Compromissos que assumimos com você do primeiro contato até a entrega das chaves
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {TESTIMONIALS.map((t, idx) => (
+          {[
+            {
+              title: 'Curadoria sem custo',
+              text: 'A seleção dos imóveis e a consultoria inicial não têm custo para quem compra ou financia.',
+            },
+            {
+              title: 'Financiamento acompanhado',
+              text: 'Correspondente Caixa Econômica Federal: simulação, documentação e análise de crédito acompanhadas de perto.',
+            },
+            {
+              title: 'Suporte até as chaves',
+              text: 'Acompanhamento na vistoria, assinatura e pós-entrega, com registro no CRECI.',
+            },
+          ].map((item, idx) => (
             <div
               key={idx}
-              className="rounded-2xl border border-border bg-card p-6 sm:p-8 flex flex-col justify-between space-y-6 shadow-sm hover:shadow-md transition-shadow"
+              className="rounded-2xl border border-border bg-card p-6 sm:p-8 space-y-3 shadow-sm hover:shadow-md transition-shadow"
             >
-              <div className="space-y-4">
-                <div className="flex items-center gap-1 text-amber-500">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />
-                  ))}
-                </div>
-                <p className="text-sm text-muted-foreground leading-relaxed italic">
-                  &ldquo;{t.quote}&rdquo;
-                </p>
+              <div className="h-10 w-10 rounded-full bg-cyan-500/10 text-cyan-700 flex items-center justify-center">
+                <CheckCircle2 className="h-5 w-5" />
               </div>
-
-              <div className="flex items-center gap-3 pt-4 border-t border-border/60">
-                <div className="h-10 w-10 rounded-full bg-primary/10 text-primary font-bold text-sm flex items-center justify-center">
-                  {t.initial}
-                </div>
-                <div>
-                  <h3 className="font-bold text-foreground text-sm">{t.author}</h3>
-                  <p className="text-xs text-muted-foreground">{t.city}</p>
-                </div>
-              </div>
+              <h3 className="font-bold text-foreground text-base">{item.title}</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">{item.text}</p>
             </div>
           ))}
         </div>
