@@ -171,10 +171,11 @@ export const InterestModal: React.FC<InterestModalProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1.5">
                 <Label htmlFor="buyerName" className="text-xs">
-                  Seu nome
+                  Seu nome *
                 </Label>
                 <Input
                   id="buyerName"
+                  required
                   placeholder="Seu nome completo"
                   value={buyerName}
                   onChange={(e) => setBuyerName(e.target.value)}
@@ -184,10 +185,11 @@ export const InterestModal: React.FC<InterestModalProps> = ({
 
               <div className="space-y-1.5">
                 <Label htmlFor="buyerPhone" className="text-xs">
-                  Telefone / WhatsApp (opcional)
+                  WhatsApp *
                 </Label>
                 <Input
                   id="buyerPhone"
+                  required
                   placeholder="(00) 00000-0000"
                   value={buyerPhone}
                   onChange={(e) => setBuyerPhone(e.target.value)}
