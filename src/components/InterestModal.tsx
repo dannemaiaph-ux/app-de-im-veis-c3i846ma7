@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { Property } from '@/types/property'
 import { useAuth } from '@/context/AuthContext'
+import pb from '@/lib/pocketbase/client'
 import { messageService } from '@/services/messageService'
 import { trackEvent } from '@/lib/tracking'
 import { Button } from '@/components/ui/button'
@@ -52,13 +53,27 @@ export const InterestModal: React.FC<InterestModalProps> = ({
     try {
       setLoading(true)
       setError(null)
-      await messageService.send({
-        propertyId: property.id,
-        sellerId: property.seller,
-        content: content.trim(),
-        buyerName: buyerName.trim() || undefined,
-        buyerPhone: buyerPhone.trim() || undefined,
-      })
+      if (isAuthenticated) {
+        await messageService.send({
+          propertyId: property.id,
+          sellerId: property.seller,
+          content: content.trim(),
+          buyerName: buyerName.trim() || undefined,
+          buyerPhone: buyerPhone.trim() || undefined,
+        })
+      } else {
+        // Sem cadastro: envia pelo endpoint público que registra o interesse
+        // direto para o anunciante.
+        await pb.send('/backend/v1/interesse', {
+          method: 'POST',
+          body: {
+            property: property.id,
+            nome: buyerName.trim(),
+            telefone: buyerPhone.trim(),
+            mensagem: content.trim(),
+          },
+        })
+      }
       trackEvent('Lead', {
         content_name: 'Interesse no imóvel',
         content_ids: [property.id],
@@ -105,29 +120,7 @@ export const InterestModal: React.FC<InterestModalProps> = ({
           </DialogDescription>
         </DialogHeader>
 
-        {!isAuthenticated ? (
-          <div className="py-6 space-y-4 text-center">
-            <div className="h-12 w-12 rounded-full bg-primary/10 text-primary flex items-center justify-center mx-auto">
-              <MessageSquare className="h-6 w-6" />
-            </div>
-            <div className="space-y-1">
-              <h4 className="font-semibold text-foreground">
-                Entre na sua conta para contatar o vendedor
-              </h4>
-              <p className="text-sm text-muted-foreground">
-                Para manter a segurança das negociações, é necessário estar conectado.
-              </p>
-            </div>
-            <div className="flex gap-2 justify-center pt-2">
-              <Button asChild variant="outline" onClick={() => setOpen(false)}>
-                <Link to="/login">Entrar</Link>
-              </Button>
-              <Button asChild onClick={() => setOpen(false)}>
-                <Link to="/cadastro">Criar Conta Grátis</Link>
-              </Button>
-            </div>
-          </div>
-        ) : isOwner ? (
+        {isOwner ? (
           <div className="py-6 text-center space-y-3">
             <AlertCircle className="h-10 w-10 text-amber-500 mx-auto" />
             <h4 className="font-semibold">Este anúncio é seu!</h4>
