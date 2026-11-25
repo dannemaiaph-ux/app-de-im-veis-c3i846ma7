@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import iconeModelo from '@/assets/icone-modelo.webp'
+import iconeModelo from '@/assets/modeloimoveisinvestimento-logotrans-3dfd9.png'
 import { useAuth } from '@/context/AuthContext'
 import { Seo } from '@/components/Seo'
 import { Button } from '@/components/ui/button'

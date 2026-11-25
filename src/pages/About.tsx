@@ -21,13 +21,13 @@ import {
   Check,
   ChevronDown,
 } from 'lucide-react'
-import iconeModelo from '@/assets/icone-modelo.webp'
+import iconeModelo from '@/assets/modeloimoveisinvestimento-logotrans-3dfd9.png'
 import { Button } from '@/components/ui/button'
 import { trackEvent } from '@/lib/tracking'
-import douglasPhoto from '@/assets/corretor-douglas.webp'
-import herminioPhoto from '@/assets/herminio.webp'
-import monalisaPhoto from '@/assets/monalisa.webp'
-import ocivaldoPhoto from '@/assets/ocivaldo.webp'
+import douglasPhoto from '@/assets/corretor-douglas-e9558.jpeg'
+import herminioPhoto from '@/assets/herminio-cc331.jpeg'
+import monalisaPhoto from '@/assets/monalisa-61c25.jpeg'
+import ocivaldoPhoto from '@/assets/lima-6bcc7.jpeg'
 import {
   Accordion,
   AccordionContent,
