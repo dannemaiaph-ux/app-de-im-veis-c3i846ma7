@@ -1,6 +1,8 @@
 import React, { useState } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
-import iconeModelo from '@/assets/modeloimoveisinvestimento-logotrans-3dfd9.png'
+// Logotipo SEMPRE em alta resolução (arquivo original 1254x1254, sem resize/srcset):
+// logotipo é identidade da marca e não deve passar pelo caminho otimizado do ImageOptimizer.
+import iconeModelo from '@/assets/1254x1254px-icone-844e5.jpg'
 import { useAuth } from '@/context/AuthContext'
 import { Button } from '@/components/ui/button'
 import {

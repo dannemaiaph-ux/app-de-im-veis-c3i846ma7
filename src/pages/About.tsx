@@ -21,7 +21,9 @@ import {
   Check,
   ChevronDown,
 } from 'lucide-react'
-import iconeModelo from '@/assets/modeloimoveisinvestimento-logotrans-3dfd9.png'
+// Logotipo em alta resolução (arquivo original 1254x1254, sem resize/srcset):
+// logotipo é identidade da marca e não deve passar pelo caminho otimizado do ImageOptimizer.
+import iconeModelo from '@/assets/1254x1254px-icone-844e5.jpg'
 import { Button } from '@/components/ui/button'
 import { trackEvent } from '@/lib/tracking'
 import douglasPhoto from '@/assets/corretor-douglas-e9558.jpeg'
