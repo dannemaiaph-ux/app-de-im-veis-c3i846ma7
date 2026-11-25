@@ -21,13 +21,13 @@ import {
   Check,
   ChevronDown,
 } from 'lucide-react'
-import iconeModelo from '@/assets/1254x1254px-icone-844e5.jpg'
+import iconeModelo from '@/assets/icone-modelo.webp'
 import { Button } from '@/components/ui/button'
 import { trackEvent } from '@/lib/tracking'
-import douglasPhoto from '@/assets/corretor-douglas-4e609.png'
-import herminioPhoto from '@/assets/herminio-cc331.jpeg'
-import monalisaPhoto from '@/assets/monalisaperfil-5b503.jpeg'
-import ocivaldoPhoto from '@/assets/lima-6bcc7.jpeg'
+import douglasPhoto from '@/assets/corretor-douglas.webp'
+import herminioPhoto from '@/assets/herminio.webp'
+import monalisaPhoto from '@/assets/monalisa.webp'
+import ocivaldoPhoto from '@/assets/ocivaldo.webp'
 import {
   Accordion,
   AccordionContent,

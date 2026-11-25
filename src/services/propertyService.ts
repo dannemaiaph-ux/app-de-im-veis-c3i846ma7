@@ -1,34 +1,37 @@
 import pb from '@/lib/pocketbase/client'
 import { Property, PropertyFilterOptions } from '@/types/property'
-import fachadaImg from '@/assets/fachada-torres-59cd5.png'
-import academiaImg from '@/assets/academia-equipada-a6755.png'
-import churrasqueiraImg from '@/assets/churrasqueira-60818.png'
-import varandaPiscinaImg from '@/assets/vista-da-sacda-6c4b7.png'
-import salaoFestasImg from '@/assets/espaco-gourmet-6850e.png'
-import piscinaQuadraImg from '@/assets/piscina-adulto-infantil-8cdfa.png'
-import japimFachadaImg from '@/assets/japim21-c5c70.jpeg'
-import japimFachadaAntigaImg from '@/assets/casajapim2-c9c6b.jpeg'
-import japimEntradaImg from '@/assets/japim6-04f0e.jpeg'
-import japimSalaImg from '@/assets/casajapim3-4ccf7.jpeg'
-import japimBancadaImg from '@/assets/japim4-e7144.jpeg'
-import japimQuartoImg from '@/assets/japim15-dd9b7.jpeg'
-import japimQuartoExtraImg from '@/assets/japim11-6d3b0.jpeg'
-import japimServicoImg from '@/assets/japim9-c8f77.jpeg'
-import japimAreaExternaImg from '@/assets/casajapim1-eb617.jpeg'
-import novoEstrelaFachadaImg from '@/assets/casa-venda-n.estrela-f5278.png'
-import novoEstrelaInteriorImg from '@/assets/2-9d181.png'
-import novoEstrelaVarandaImg from '@/assets/3-be5e6.png'
-import novoEstrelaCozinhaImg from '@/assets/4-b0be2.png'
-import novoEstrelaVaranda2Img from '@/assets/5-bb0e1.png'
-import novoEstrelaTanqueImg from '@/assets/6-c78c3.png'
-import monteCarloCapaImg from '@/assets/1-dfe79.png'
-import monteCarloPortariaImg from '@/assets/3-d7f5e.png'
-import monteCarloFichaImg from '@/assets/5-fbe72.png'
-import monteCarloCarWashImg from '@/assets/6-cf599.png'
-import monteCarloBarMolhadoImg from '@/assets/7-13d48.png'
-import monteCarloAquaPlayImg from '@/assets/8-7a7d2.png'
-import monteCarloPiscinaImg from '@/assets/9-2e1f3.png'
-import monteCarloPiscinaCasasImg from '@/assets/10-50c86.png'
+import fachadaImg from '@/assets/fachada-torres.webp'
+import academiaImg from '@/assets/academia-equipada.webp'
+import churrasqueiraImg from '@/assets/churrasqueira.webp'
+import varandaPiscinaImg from '@/assets/vista-da-sacada.webp'
+import salaoFestasImg from '@/assets/espaco-gourmet.webp'
+import piscinaQuadraImg from '@/assets/piscina-adulto-infantil.webp'
+import japimFachadaImg from '@/assets/japim21.webp'
+import japimFachadaAntigaImg from '@/assets/casajapim2.webp'
+import japimEntradaImg from '@/assets/japim6.webp'
+import japimSalaImg from '@/assets/casajapim3.webp'
+import japimBancadaImg from '@/assets/japim4.webp'
+import japimQuartoImg from '@/assets/japim15.webp'
+import japimQuartoExtraImg from '@/assets/japim11.webp'
+import japimServicoImg from '@/assets/japim9.webp'
+import japimAreaExternaImg from '@/assets/casajapim1.webp'
+import novoEstrelaFachadaImg from '@/assets/casa-venda-n.estrela.webp'
+import novoEstrelaInteriorImg from '@/assets/novo-estrela-2.webp'
+import novoEstrelaVarandaImg from '@/assets/novo-estrela-3.webp'
+import novoEstrelaCozinhaImg from '@/assets/novo-estrela-4.webp'
+import novoEstrelaVaranda2Img from '@/assets/novo-estrela-5.webp'
+import novoEstrelaTanqueImg from '@/assets/novo-estrela-6.webp'
+import monteCarloCapaImg from '@/assets/monte-carlo-1.webp'
+import monteCarloPortariaImg from '@/assets/monte-carlo-3.webp'
+import monteCarloFichaImg from '@/assets/monte-carlo-5.webp'
+import monteCarloCarWashImg from '@/assets/monte-carlo-6.webp'
+import monteCarloBarMolhadoImg from '@/assets/monte-carlo-7.webp'
+import monteCarloAquaPlayImg from '@/assets/monte-carlo-8.webp'
+import monteCarloPiscinaImg from '@/assets/monte-carlo-9.webp'
+import monteCarloPiscinaCasasImg from '@/assets/monte-carlo-10.webp'
+import vilaBelaFachadaImg from '@/assets/casasales03-538d2.jpeg'
+import vilaBelaCozinhaImg from '@/assets/casaantonio-9a079.jpeg'
+import vilaBelaAreaExternaImg from '@/assets/casasales04-8cca8.jpeg'
 
 // Mapa de imagens reais estáticas salvas no projeto
 const LOCAL_IMAGES_MAP: Record<string, string> = {
@@ -91,6 +94,14 @@ const LOCAL_IMAGES_MAP: Record<string, string> = {
   'japim11-6d3b0.jpeg': japimQuartoExtraImg,
   'japim9-c8f77.jpeg': japimServicoImg,
   'casajapim1-eb617.jpeg': japimAreaExternaImg,
+  // Fotos reais do Residencial Vila Bela (Bairro Sales Jardins, Castanhal)
+  'vila-bela-fachada': vilaBelaFachadaImg,
+  'vila-bela-cozinha': vilaBelaCozinhaImg,
+  'vila-bela-area-externa': vilaBelaAreaExternaImg,
+  'vila-bela-placeholder': vilaBelaFachadaImg,
+  'vila-bela-1': vilaBelaFachadaImg,
+  'vila-bela-2': vilaBelaCozinhaImg,
+  'vila-bela-3': vilaBelaAreaExternaImg,
 }
 
 function resolveImageItem(property: Property, imageKey: string): string {

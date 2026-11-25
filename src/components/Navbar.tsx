@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
-import iconeModelo from '@/assets/1254x1254px-icone-844e5.jpg'
+import iconeModelo from '@/assets/icone-modelo.webp'
 import { useAuth } from '@/context/AuthContext'
 import { Button } from '@/components/ui/button'
 import {

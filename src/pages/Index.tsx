@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useMemo } from 'react'
 import { useSearchParams, Link } from 'react-router-dom'
-import iconeModelo from '@/assets/1254x1254px-icone-844e5.jpg'
+import iconeModelo from '@/assets/icone-modelo.webp'
 import { Property, PropertyFilterOptions } from '@/types/property'
 import { propertyService } from '@/services/propertyService'
 import { PropertyCard } from '@/components/PropertyCard'

@@ -5,6 +5,7 @@ import { propertyService } from '@/services/propertyService'
 import { formatCurrency, formatArea, getTypeLabel, getStatusBadge } from '@/lib/formatters'
 import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
+import { ImageOptimizer } from '@/components/ImageOptimizer'
 import { Bed, Bath, Square, Car, MapPin, Sparkles } from 'lucide-react'
 
 interface PropertyCardProps {
@@ -21,13 +22,11 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property }) => {
         to={`/imovel/${property.id}`}
         className="relative block aspect-[16/10] overflow-hidden bg-muted"
       >
-        <img
+        <ImageOptimizer
           src={imageUrl}
           alt={property.title}
-          className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${
-            imageUrl.includes('casa-venda-n.estrela') ? 'object-left' : 'object-center'
-          }`}
-          loading="lazy"
+          className="h-full w-full"
+          position={imageUrl.includes('casa-venda-n.estrela') ? 'object-left' : 'object-center'}
         />
         <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
           {property.destaque && (
@@ -44,7 +43,7 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property }) => {
             <Badge className="bg-cyan-600 hover:bg-cyan-700 text-white border-transparent text-[11px] font-semibold">
               Financiamento Caixa
             </Badge>
-          )}{' '}
+          )}
           {property.status !== 'disponivel' && (
             <Badge className={`${statusBadge.color} border shadow-xs`}>{statusBadge.label}</Badge>
           )}
@@ -103,8 +102,20 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property }) => {
             </div>
           )}
 
+          {property.area !== undefined && property.area > 0 ? (
+            <div className="flex flex-col items-center gap-0.5" title="Área">
+              <Square className="h-4 w-4 text-foreground/70" />
+              <span>{formatArea(property.area)}</span>
+            </div>
+          ) : (
+            <div className="flex flex-col items-center gap-0.5 opacity-40">
+              <Square className="h-4 w-4" />
+              <span>-</span>
+            </div>
+          )}
+
           {property.parking_spots !== undefined && property.parking_spots > 0 ? (
-            <div className="flex flex-col items-center gap-0.5" title="Vagas de garagem">
+            <div className="flex flex-col items-center gap-0.5" title="Vagas">
               <Car className="h-4 w-4 text-foreground/70" />
               <span>
                 {property.parking_spots} vaga{property.parking_spots > 1 ? 's' : ''}
@@ -113,18 +124,6 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property }) => {
           ) : (
             <div className="flex flex-col items-center gap-0.5 opacity-40">
               <Car className="h-4 w-4" />
-              <span>-</span>
-            </div>
-          )}
-
-          {property.area !== undefined && property.area > 0 ? (
-            <div className="flex flex-col items-center gap-0.5" title="Área útil / total">
-              <Square className="h-4 w-4 text-foreground/70" />
-              <span>{formatArea(property.area)}</span>
-            </div>
-          ) : (
-            <div className="flex flex-col items-center gap-0.5 opacity-40">
-              <Square className="h-4 w-4" />
               <span>-</span>
             </div>
           )}

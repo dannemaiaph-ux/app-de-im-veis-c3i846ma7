@@ -1,6 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import iconeModelo from '@/assets/1254x1254px-icone-844e5.jpg'
+import iconeModelo from '@/assets/icone-modelo.webp'
 import {
   Phone,
   MessageCircle,
