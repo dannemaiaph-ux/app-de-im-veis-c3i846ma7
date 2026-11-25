@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Card, CardContent } from '@/components/ui/card'
+import { ImageOptimizer } from '@/components/ImageOptimizer'
 import {
   Building2,
   PlusCircle,
@@ -201,14 +202,18 @@ export default function MyProperties() {
                           to={`/imovel/${property.id}`}
                           className="shrink-0 w-24 h-20 sm:w-32 sm:h-24 rounded-lg overflow-hidden bg-muted"
                         >
-                          <img
+                          <ImageOptimizer
                             src={imageUrl}
                             alt={property.title}
-                            className={`w-full h-full object-cover ${
+                            className="w-full h-full"
+                            position={
                               imageUrl.includes('casa-venda-n.estrela')
                                 ? 'object-left'
                                 : 'object-center'
-                            }`}
+                            }
+                            loading="lazy"
+                            widths={[128, 256, 400]}
+                            sizes="128px"
                           />
                         </Link>
 

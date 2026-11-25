@@ -232,7 +232,11 @@ export const About: React.FC = () => {
             <img
               src={iconeModelo}
               alt="Ícone Corretora MODELO"
+              width={16}
+              height={16}
               className="h-4 w-4 rounded-xs object-contain"
+              loading="eager"
+              decoding="async"
             />
             <span>Corretora MODELO | Imóveis e Investimentos</span>
             <span className="hidden sm:inline text-cyan-500">•</span>
@@ -359,7 +363,11 @@ export const About: React.FC = () => {
                 <img
                   src={ocivaldoPhoto}
                   alt="Ocivaldo Lima"
+                  width={144}
+                  height={144}
                   className="w-full h-full rounded-full object-cover object-top"
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
 
@@ -440,9 +448,13 @@ export const About: React.FC = () => {
                   <img
                     src={member.photo}
                     alt={member.name}
+                    width={96}
+                    height={96}
                     className={`w-full h-full rounded-full object-cover ${
                       member.photoPosition || 'object-center'
                     } ${member.photoScale || ''}`}
+                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
                 {member.isLeader && (

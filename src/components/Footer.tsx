@@ -57,7 +57,11 @@ export const Footer: React.FC = () => {
                 <img
                   src={iconeModelo}
                   alt="Ícone Corretora MODELO"
+                  width={48}
+                  height={48}
                   className="h-full w-full object-contain select-none rounded-lg"
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
               <div className="flex flex-col">

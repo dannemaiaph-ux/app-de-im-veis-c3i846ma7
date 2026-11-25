@@ -60,7 +60,10 @@ export default function Login() {
             <img
               src={iconeModelo}
               alt="Ícone Corretora MODELO"
+              width={64}
+              height={64}
               className="h-full w-full object-contain select-none rounded-xl"
+              decoding="async"
             />
           </div>
           <CardTitle className="text-2xl font-bold tracking-tight">

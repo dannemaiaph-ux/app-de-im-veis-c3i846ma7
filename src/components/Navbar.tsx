@@ -229,7 +229,10 @@ export const Navbar: React.FC = () => {
               <img
                 src={iconeModelo}
                 alt="Ícone Corretora MODELO"
+                width={44}
+                height={44}
                 className="h-full w-full object-contain rounded-lg"
+                decoding="async"
               />
             </div>
             <div className="flex flex-col">

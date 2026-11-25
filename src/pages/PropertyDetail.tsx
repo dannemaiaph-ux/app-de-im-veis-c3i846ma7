@@ -5,6 +5,7 @@ import { propertyService } from '@/services/propertyService'
 import { useAuth } from '@/context/AuthContext'
 import { formatCurrency, formatArea, getTypeLabel, getStatusBadge } from '@/lib/formatters'
 import { InterestModal } from '@/components/InterestModal'
+import { ImageOptimizer } from '@/components/ImageOptimizer'
 import { Seo } from '@/components/Seo'
 import { trackEvent } from '@/lib/tracking'
 import { Button } from '@/components/ui/button'
@@ -203,14 +204,19 @@ export default function PropertyDetail() {
       {/* Image Gallery */}
       <div className="space-y-3">
         <div className="relative aspect-[16/9] md:aspect-[21/9] w-full rounded-2xl overflow-hidden bg-muted shadow-md border">
-          <img
+          <ImageOptimizer
             src={images[selectedImageIndex] || images[0]}
             alt={property.title}
-            className={`w-full h-full object-cover ${
+            className="w-full h-full"
+            position={
               (images[selectedImageIndex] || images[0])?.includes('casa-venda-n.estrela')
                 ? 'object-left'
                 : 'object-center'
-            }`}
+            }
+            loading="eager"
+            priority={selectedImageIndex === 0}
+            widths={[640, 960, 1280, 1600]}
+            sizes="(max-width: 768px) 100vw, (max-width: 1280px) 90vw, 1152px"
           />
         </div>
 
@@ -227,12 +233,14 @@ export default function PropertyDetail() {
                     : 'border-transparent opacity-70 hover:opacity-100'
                 }`}
               >
-                <img
+                <ImageOptimizer
                   src={img}
-                  alt={`Foto ${idx + 1}`}
-                  className={`w-full h-full object-cover ${
-                    img?.includes('casa-venda-n.estrela') ? 'object-left' : 'object-center'
-                  }`}
+                  alt={`Foto ${idx + 1} de ${property.title}`}
+                  className="w-full h-full"
+                  position={img?.includes('casa-venda-n.estrela') ? 'object-left' : 'object-center'}
+                  loading="lazy"
+                  widths={[128, 256, 400]}
+                  sizes="128px"
                 />
               </button>
             ))}

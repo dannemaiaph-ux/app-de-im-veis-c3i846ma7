@@ -543,7 +543,11 @@ export default function PropertyForm() {
                         <img
                           src={url}
                           alt={`Upload preview ${idx}`}
+                          width={120}
+                          height={68}
                           className="w-full h-full object-cover"
+                          loading="lazy"
+                          decoding="async"
                         />
                         <button
                           type="button"
